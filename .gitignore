@@ -24,3 +24,5 @@ benchmarks/test-results/*.txt
 !benchmarks/results/hybrid-preferred-*.json
 !benchmarks/results/policy-*.json
 !benchmarks/scenario-results/*.json
+!benchmarks/revised-results/*.json
+!benchmarks/migration-results/*.json

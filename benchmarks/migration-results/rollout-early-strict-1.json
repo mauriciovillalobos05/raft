@@ -1,0 +1,4442 @@
+{
+  "strategy": "early-strict",
+  "stages": [
+    {
+      "phase": "mixed-preferred",
+      "time": 1286142.858386291,
+      "snapshot": {
+        "A": {
+          "node": "A",
+          "state": "leader",
+          "profile": "hybrid-preferred",
+          "term": 1,
+          "commit_index": 4,
+          "last_log_index": 4,
+          "votes": {
+            "A": true,
+            "C": true,
+            "B": true
+          },
+          "monotonic_ns": 1286142843268416,
+          "election_attempt": {
+            "started_ns": 1286141614275416,
+            "finished_ns": 1286141625556166
+          },
+          "transport_counts": [
+            {
+              "transport_class": "node-peer",
+              "outcome": "fallback",
+              "count": 13
+            },
+            {
+              "transport_class": "node-peer",
+              "outcome": "accepted",
+              "count": 13
+            },
+            {
+              "transport_class": "client-node",
+              "outcome": "accepted",
+              "count": 5
+            }
+          ],
+          "negotiated_groups": {
+            "X25519": 13,
+            "X25519MLKEM768": 18
+          },
+          "peer_connections": {
+            "dialed:C": 13,
+            "dialed:B": 13
+          }
+        },
+        "B": {
+          "node": "B",
+          "state": "follower",
+          "profile": "hybrid-preferred",
+          "term": 1,
+          "commit_index": 4,
+          "last_log_index": 4,
+          "votes": {},
+          "monotonic_ns": 1286142840519041,
+          "election_attempt": {},
+          "transport_counts": [
+            {
+              "transport_class": "node-peer",
+              "outcome": "accepted",
+              "count": 13
+            }
+          ],
+          "negotiated_groups": {
+            "X25519MLKEM768": 13
+          },
+          "peer_connections": {
+            "accepted:A": 13
+          }
+        },
+        "C": {
+          "node": "C",
+          "state": "follower",
+          "profile": "classical",
+          "term": 1,
+          "commit_index": 4,
+          "last_log_index": 4,
+          "votes": {},
+          "monotonic_ns": 1286142853873125,
+          "election_attempt": {},
+          "transport_counts": [
+            {
+              "transport_class": "node-peer",
+              "outcome": "accepted",
+              "count": 13
+            }
+          ],
+          "negotiated_groups": {
+            "X25519": 13
+          },
+          "peer_connections": {
+            "accepted:A": 13
+          }
+        }
+      }
+    },
+    {
+      "phase": "restart-B-policy",
+      "started": 1286142.859280583,
+      "finished": 1286144.771757833,
+      "snapshot": {
+        "A": {
+          "node": "A",
+          "state": "leader",
+          "profile": "hybrid-preferred",
+          "term": 1,
+          "commit_index": 12,
+          "last_log_index": 12,
+          "votes": {
+            "A": true,
+            "C": true,
+            "B": true
+          },
+          "monotonic_ns": 1286144766647083,
+          "election_attempt": {
+            "started_ns": 1286141614275416,
+            "finished_ns": 1286141625556166
+          },
+          "transport_counts": [
+            {
+              "transport_class": "node-peer",
+              "outcome": "fallback",
+              "count": 29
+            },
+            {
+              "transport_class": "node-peer",
+              "outcome": "accepted",
+              "count": 23
+            },
+            {
+              "transport_class": "client-node",
+              "outcome": "accepted",
+              "count": 13
+            }
+          ],
+          "negotiated_groups": {
+            "X25519": 29,
+            "X25519MLKEM768": 36
+          },
+          "peer_connections": {
+            "dialed:C": 29,
+            "dialed:B": 23
+          }
+        },
+        "B": {
+          "node": "B",
+          "state": "follower",
+          "profile": "policy",
+          "term": 1,
+          "commit_index": 12,
+          "last_log_index": 12,
+          "votes": {},
+          "monotonic_ns": 1286144745610166,
+          "election_attempt": {},
+          "transport_counts": [
+            {
+              "transport_class": "node-peer",
+              "outcome": "accepted",
+              "count": 10
+            }
+          ],
+          "negotiated_groups": {
+            "X25519MLKEM768": 10
+          },
+          "peer_connections": {
+            "accepted:A": 10
+          }
+        },
+        "C": {
+          "node": "C",
+          "state": "follower",
+          "profile": "classical",
+          "term": 1,
+          "commit_index": 12,
+          "last_log_index": 12,
+          "votes": {},
+          "monotonic_ns": 1286144747075291,
+          "election_attempt": {},
+          "transport_counts": [
+            {
+              "transport_class": "node-peer",
+              "outcome": "accepted",
+              "count": 29
+            }
+          ],
+          "negotiated_groups": {
+            "X25519": 29
+          },
+          "peer_connections": {
+            "accepted:A": 29
+          }
+        }
+      }
+    },
+    {
+      "phase": "restart-A-policy",
+      "started": 1286144.77236675,
+      "finished": 1286152.501682875,
+      "snapshot": {
+        "A": {
+          "node": "A",
+          "state": "leader",
+          "profile": "policy",
+          "term": 2,
+          "commit_index": 18,
+          "last_log_index": 18,
+          "votes": {
+            "A": true,
+            "B": true
+          },
+          "monotonic_ns": 1286152495365666,
+          "election_attempt": {
+            "started_ns": 1286150972073541,
+            "finished_ns": 1286151003141666
+          },
+          "transport_counts": [
+            {
+              "transport_class": "node-peer",
+              "outcome": "required-class-rejection",
+              "count": 15
+            },
+            {
+              "transport_class": "node-peer",
+              "outcome": "accepted",
+              "count": 15
+            },
+            {
+              "transport_class": "client-node",
+              "outcome": "accepted",
+              "count": 5
+            }
+          ],
+          "negotiated_groups": {
+            "X25519MLKEM768": 20
+          },
+          "peer_connections": {
+            "dialed:B": 15
+          }
+        },
+        "B": {
+          "node": "B",
+          "state": "follower",
+          "profile": "policy",
+          "term": 2,
+          "commit_index": 18,
+          "last_log_index": 18,
+          "votes": {},
+          "monotonic_ns": 1286152498914416,
+          "election_attempt": {},
+          "transport_counts": [
+            {
+              "transport_class": "node-peer",
+              "outcome": "accepted",
+              "count": 25
+            }
+          ],
+          "negotiated_groups": {
+            "X25519MLKEM768": 25
+          },
+          "peer_connections": {
+            "accepted:A": 25
+          }
+        },
+        "C": {
+          "node": "C",
+          "state": "follower",
+          "profile": "classical",
+          "term": 1,
+          "commit_index": 12,
+          "last_log_index": 12,
+          "votes": {},
+          "monotonic_ns": 1286152487347458,
+          "election_attempt": {},
+          "transport_counts": [
+            {
+              "transport_class": "node-peer",
+              "outcome": "accepted",
+              "count": 29
+            },
+            {
+              "transport_class": "node-peer",
+              "outcome": "agreement-rejection",
+              "count": 15
+            }
+          ],
+          "negotiated_groups": {
+            "X25519": 29
+          },
+          "peer_connections": {
+            "accepted:A": 29
+          }
+        }
+      }
+    }
+  ],
+  "failure": {
+    "failed_leader": "A",
+    "failed_term": 2,
+    "recovered": false,
+    "observation_seconds": 12,
+    "snapshot": {
+      "B": {
+        "node": "B",
+        "state": "candidate",
+        "profile": "policy",
+        "term": 3,
+        "commit_index": 18,
+        "last_log_index": 18,
+        "votes": {
+          "B": true
+        },
+        "monotonic_ns": 1286164505153541,
+        "election_attempt": {
+          "started_ns": 1286158595975000,
+          "finished_ns": 1286158612125958
+        },
+        "transport_counts": [
+          {
+            "transport_class": "node-peer",
+            "outcome": "accepted",
+            "count": 25
+          },
+          {
+            "transport_class": "node-peer",
+            "outcome": "required-class-rejection",
+            "count": 3
+          }
+        ],
+        "negotiated_groups": {
+          "X25519MLKEM768": 25
+        },
+        "peer_connections": {
+          "accepted:A": 25
+        }
+      },
+      "C": {
+        "node": "C",
+        "state": "candidate",
+        "profile": "classical",
+        "term": 3,
+        "commit_index": 12,
+        "last_log_index": 12,
+        "votes": {
+          "C": true
+        },
+        "monotonic_ns": 1286164495377291,
+        "election_attempt": {
+          "started_ns": 1286163263745750,
+          "finished_ns": 1286163271536083
+        },
+        "transport_counts": [
+          {
+            "transport_class": "node-peer",
+            "outcome": "accepted",
+            "count": 29
+          },
+          {
+            "transport_class": "node-peer",
+            "outcome": "agreement-rejection",
+            "count": 18
+          }
+        ],
+        "negotiated_groups": {
+          "X25519": 29
+        },
+        "peer_connections": {
+          "accepted:A": 29
+        }
+      }
+    }
+  },
+  "repair": {
+    "upgrade_to_verified_commit_ms": 4755.712042097002,
+    "snapshot": {
+      "B": {
+        "node": "B",
+        "state": "leader",
+        "profile": "policy",
+        "term": 4,
+        "commit_index": 23,
+        "last_log_index": 23,
+        "votes": {
+          "B": true,
+          "C": true
+        },
+        "monotonic_ns": 1286170237466583,
+        "election_attempt": {
+          "started_ns": 1286167688370000,
+          "finished_ns": 1286167720037541
+        },
+        "transport_counts": [
+          {
+            "transport_class": "node-peer",
+            "outcome": "accepted",
+            "count": 48
+          },
+          {
+            "transport_class": "node-peer",
+            "outcome": "required-class-rejection",
+            "count": 3
+          },
+          {
+            "transport_class": "client-node",
+            "outcome": "accepted",
+            "count": 5
+          }
+        ],
+        "negotiated_groups": {
+          "X25519MLKEM768": 53
+        },
+        "peer_connections": {
+          "accepted:A": 25,
+          "dialed:C": 23
+        }
+      },
+      "C": {
+        "node": "C",
+        "state": "follower",
+        "profile": "policy",
+        "term": 4,
+        "commit_index": 23,
+        "last_log_index": 23,
+        "votes": {},
+        "monotonic_ns": 1286170239286041,
+        "election_attempt": {},
+        "transport_counts": [
+          {
+            "transport_class": "node-peer",
+            "outcome": "accepted",
+            "count": 23
+          }
+        ],
+        "negotiated_groups": {
+          "X25519MLKEM768": 23
+        },
+        "peer_connections": {
+          "accepted:B": 23
+        }
+      }
+    }
+  },
+  "successes": [
+    {
+      "started": 1286141.626661541,
+      "finished": 1286141.864514458,
+      "leader": "A",
+      "index": 0,
+      "term": 1,
+      "phase": "initial",
+      "latency_ms": 237.85329214297235
+    },
+    {
+      "started": 1286141.899802375,
+      "finished": 1286142.096554375,
+      "leader": "A",
+      "index": 1,
+      "term": 1,
+      "phase": "initial",
+      "latency_ms": 196.7529160901904
+    },
+    {
+      "started": 1286142.132378916,
+      "finished": 1286142.343391041,
+      "leader": "A",
+      "index": 2,
+      "term": 1,
+      "phase": "initial",
+      "latency_ms": 211.01283398456872
+    },
+    {
+      "started": 1286142.378720166,
+      "finished": 1286142.58393125,
+      "leader": "A",
+      "index": 3,
+      "term": 1,
+      "phase": "initial",
+      "latency_ms": 205.21170902065933
+    },
+    {
+      "started": 1286142.615333833,
+      "finished": 1286142.82639925,
+      "leader": "A",
+      "index": 4,
+      "term": 1,
+      "phase": "initial",
+      "latency_ms": 211.0671668779105
+    },
+    {
+      "started": 1286142.858419458,
+      "finished": 1286143.058935625,
+      "leader": "A",
+      "index": 5,
+      "term": 1,
+      "phase": "initial",
+      "latency_ms": 200.51675010472536
+    },
+    {
+      "started": 1286143.090467333,
+      "finished": 1286143.312735083,
+      "leader": "A",
+      "index": 6,
+      "term": 1,
+      "phase": "restart-B-policy",
+      "latency_ms": 222.26841701194644
+    },
+    {
+      "started": 1286143.348206791,
+      "finished": 1286143.536976375,
+      "leader": "A",
+      "index": 7,
+      "term": 1,
+      "phase": "restart-B-policy",
+      "latency_ms": 188.76979197375476
+    },
+    {
+      "started": 1286143.571778125,
+      "finished": 1286143.751137541,
+      "leader": "A",
+      "index": 8,
+      "term": 1,
+      "phase": "restart-B-policy",
+      "latency_ms": 179.35987515375018
+    },
+    {
+      "started": 1286143.786465791,
+      "finished": 1286144.022133041,
+      "leader": "A",
+      "index": 9,
+      "term": 1,
+      "phase": "restart-B-policy",
+      "latency_ms": 235.66770902834833
+    },
+    {
+      "started": 1286144.057707833,
+      "finished": 1286144.24161525,
+      "leader": "A",
+      "index": 10,
+      "term": 1,
+      "phase": "restart-B-policy",
+      "latency_ms": 183.90916706994176
+    },
+    {
+      "started": 1286144.273066291,
+      "finished": 1286144.490674541,
+      "leader": "A",
+      "index": 11,
+      "term": 1,
+      "phase": "restart-B-policy",
+      "latency_ms": 217.60908421128988
+    },
+    {
+      "started": 1286144.526148458,
+      "finished": 1286144.731726833,
+      "leader": "A",
+      "index": 12,
+      "term": 1,
+      "phase": "restart-B-policy",
+      "latency_ms": 205.5794580373913
+    },
+    {
+      "started": 1286151.040727708,
+      "finished": 1286151.518925583,
+      "leader": "A",
+      "index": 14,
+      "term": 2,
+      "phase": "restart-A-policy",
+      "latency_ms": 478.1985420268029
+    },
+    {
+      "started": 1286151.55252125,
+      "finished": 1286151.735566125,
+      "leader": "A",
+      "index": 15,
+      "term": 2,
+      "phase": "restart-A-policy",
+      "latency_ms": 183.04545804858208
+    },
+    {
+      "started": 1286151.770963208,
+      "finished": 1286151.998914083,
+      "leader": "A",
+      "index": 16,
+      "term": 2,
+      "phase": "restart-A-policy",
+      "latency_ms": 227.95162489637733
+    },
+    {
+      "started": 1286152.033105333,
+      "finished": 1286152.256581958,
+      "leader": "A",
+      "index": 17,
+      "term": 2,
+      "phase": "restart-A-policy",
+      "latency_ms": 223.4775829128921
+    },
+    {
+      "started": 1286152.291569208,
+      "finished": 1286152.479308583,
+      "leader": "A",
+      "index": 18,
+      "term": 2,
+      "phase": "restart-A-policy",
+      "latency_ms": 187.74050008505583
+    },
+    {
+      "started": 1286167.73115775,
+      "finished": 1286169.263512583,
+      "leader": "B",
+      "index": 19,
+      "term": 4,
+      "phase": "repair-C-strict",
+      "latency_ms": 1532.3556661605835
+    },
+    {
+      "started": 1286169.299298208,
+      "finished": 1286169.516643666,
+      "leader": "B",
+      "index": 20,
+      "term": 4,
+      "phase": "repair-C-strict",
+      "latency_ms": 217.34633296728134
+    },
+    {
+      "started": 1286169.549770916,
+      "finished": 1286169.740770666,
+      "leader": "B",
+      "index": 21,
+      "term": 4,
+      "phase": "repair-C-strict",
+      "latency_ms": 191.0003749653697
+    },
+    {
+      "started": 1286169.776219541,
+      "finished": 1286170.002061875,
+      "leader": "B",
+      "index": 22,
+      "term": 4,
+      "phase": "repair-C-strict",
+      "latency_ms": 225.84350011311471
+    },
+    {
+      "started": 1286170.037592083,
+      "finished": 1286170.222846583,
+      "leader": "B",
+      "index": 23,
+      "term": 4,
+      "phase": "repair-C-strict",
+      "latency_ms": 185.25545811280608
+    },
+    {
+      "started": 1286170.258700666,
+      "finished": 1286170.439473958,
+      "leader": "B",
+      "index": 24,
+      "term": 4,
+      "phase": "repair-C-strict",
+      "latency_ms": 180.7741669472307
+    },
+    {
+      "started": 1286170.470582625,
+      "finished": 1286170.694030458,
+      "leader": "B",
+      "index": 25,
+      "term": 4,
+      "phase": "repair-C-strict",
+      "latency_ms": 223.44929119572043
+    },
+    {
+      "started": 1286170.729863583,
+      "finished": 1286170.937702375,
+      "leader": "B",
+      "index": 26,
+      "term": 4,
+      "phase": "repair-C-strict",
+      "latency_ms": 207.83983287401497
+    },
+    {
+      "started": 1286170.973456958,
+      "finished": 1286171.186928,
+      "leader": "B",
+      "index": 27,
+      "term": 4,
+      "phase": "repair-C-strict",
+      "latency_ms": 213.4719998575747
+    },
+    {
+      "started": 1286171.222631958,
+      "finished": 1286171.419991125,
+      "leader": "B",
+      "index": 28,
+      "term": 4,
+      "phase": "repair-C-strict",
+      "latency_ms": 197.35999987460673
+    }
+  ],
+  "failures": [
+    {
+      "started": 1286144.767484708,
+      "finished": 1286147.780791833,
+      "phase": "restart-B-policy",
+      "error": "COMMIT_TIMEOUT",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286147.816200458,
+      "finished": 1286147.817315916,
+      "phase": "restart-A-policy",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286147.852383208,
+      "finished": 1286147.853769125,
+      "phase": "restart-A-policy",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286147.888831916,
+      "finished": 1286147.889776,
+      "phase": "restart-A-policy",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286147.92485975,
+      "finished": 1286147.926098708,
+      "phase": "restart-A-policy",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286147.96117375,
+      "finished": 1286147.962468458,
+      "phase": "restart-A-policy",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286147.997477166,
+      "finished": 1286147.998685416,
+      "phase": "restart-A-policy",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286148.030127416,
+      "finished": 1286148.03142925,
+      "phase": "restart-A-policy",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286148.066245166,
+      "finished": 1286148.067641833,
+      "phase": "restart-A-policy",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286148.098475041,
+      "finished": 1286148.099811125,
+      "phase": "restart-A-policy",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286148.134875166,
+      "finished": 1286148.136017416,
+      "phase": "restart-A-policy",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286148.170785333,
+      "finished": 1286148.17190275,
+      "phase": "restart-A-policy",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286148.206915208,
+      "finished": 1286148.20844075,
+      "phase": "restart-A-policy",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286148.239695291,
+      "finished": 1286148.240865708,
+      "phase": "restart-A-policy",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286148.273273041,
+      "finished": 1286148.273724041,
+      "phase": "restart-A-policy",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286148.308786833,
+      "finished": 1286148.309527,
+      "phase": "restart-A-policy",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286148.340432208,
+      "finished": 1286148.341416166,
+      "phase": "restart-A-policy",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286148.373780291,
+      "finished": 1286148.375134166,
+      "phase": "restart-A-policy",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286148.407175375,
+      "finished": 1286148.408262416,
+      "phase": "restart-A-policy",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286148.442089125,
+      "finished": 1286148.443055125,
+      "phase": "restart-A-policy",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286148.474323375,
+      "finished": 1286148.475301083,
+      "phase": "restart-A-policy",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286148.509449916,
+      "finished": 1286148.51029975,
+      "phase": "restart-A-policy",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286148.544312875,
+      "finished": 1286148.545589,
+      "phase": "restart-A-policy",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286148.580639583,
+      "finished": 1286148.581415375,
+      "phase": "restart-A-policy",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286148.616154333,
+      "finished": 1286148.61720325,
+      "phase": "restart-A-policy",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286148.652290291,
+      "finished": 1286148.653408708,
+      "phase": "restart-A-policy",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286148.68848825,
+      "finished": 1286148.689735041,
+      "phase": "restart-A-policy",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286148.722796833,
+      "finished": 1286148.723877166,
+      "phase": "restart-A-policy",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286148.758951708,
+      "finished": 1286148.760114083,
+      "phase": "restart-A-policy",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286148.792899125,
+      "finished": 1286148.794432208,
+      "phase": "restart-A-policy",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286148.828606041,
+      "finished": 1286148.829931083,
+      "phase": "restart-A-policy",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286148.863110708,
+      "finished": 1286148.864402375,
+      "phase": "restart-A-policy",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286148.896509375,
+      "finished": 1286148.897611375,
+      "phase": "restart-A-policy",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286148.929430208,
+      "finished": 1286148.930381833,
+      "phase": "restart-A-policy",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286148.961934125,
+      "finished": 1286148.963124458,
+      "phase": "restart-A-policy",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286148.995287375,
+      "finished": 1286148.996579041,
+      "phase": "restart-A-policy",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286149.031639833,
+      "finished": 1286149.032794125,
+      "phase": "restart-A-policy",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286149.066159833,
+      "finished": 1286149.0673675,
+      "phase": "restart-A-policy",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286149.101442708,
+      "finished": 1286149.102901125,
+      "phase": "restart-A-policy",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286149.137988125,
+      "finished": 1286149.139285083,
+      "phase": "restart-A-policy",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286149.1743815,
+      "finished": 1286149.175879083,
+      "phase": "restart-A-policy",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286149.21043875,
+      "finished": 1286149.211671791,
+      "phase": "restart-A-policy",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286149.245296416,
+      "finished": 1286149.245949,
+      "phase": "restart-A-policy",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286149.279481125,
+      "finished": 1286149.28038,
+      "phase": "restart-A-policy",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286149.315443583,
+      "finished": 1286149.316668416,
+      "phase": "restart-A-policy",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286149.351746708,
+      "finished": 1286149.352890125,
+      "phase": "restart-A-policy",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286149.387964625,
+      "finished": 1286149.38917925,
+      "phase": "restart-A-policy",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286149.421204791,
+      "finished": 1286149.422449291,
+      "phase": "restart-A-policy",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286149.457514583,
+      "finished": 1286149.458481916,
+      "phase": "restart-A-policy",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286149.493543416,
+      "finished": 1286149.494399041,
+      "phase": "restart-A-policy",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286149.528607375,
+      "finished": 1286149.529557291,
+      "phase": "restart-A-policy",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286149.5630095,
+      "finished": 1286149.564204291,
+      "phase": "restart-A-policy",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286149.599296125,
+      "finished": 1286149.600409375,
+      "phase": "restart-A-policy",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286149.635585291,
+      "finished": 1286149.6366895,
+      "phase": "restart-A-policy",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286149.670779833,
+      "finished": 1286149.67204875,
+      "phase": "restart-A-policy",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286149.707135041,
+      "finished": 1286149.7079905,
+      "phase": "restart-A-policy",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286149.740852958,
+      "finished": 1286149.741238708,
+      "phase": "restart-A-policy",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286149.773335125,
+      "finished": 1286149.774073458,
+      "phase": "restart-A-policy",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286149.809118583,
+      "finished": 1286149.80987475,
+      "phase": "restart-A-policy",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286149.844467083,
+      "finished": 1286149.845205291,
+      "phase": "restart-A-policy",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286149.876265708,
+      "finished": 1286149.876813291,
+      "phase": "restart-A-policy",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286149.91187325,
+      "finished": 1286149.912884708,
+      "phase": "restart-A-policy",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286149.947944833,
+      "finished": 1286149.948907125,
+      "phase": "restart-A-policy",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286149.98146275,
+      "finished": 1286149.983074541,
+      "phase": "restart-A-policy",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286150.013462416,
+      "finished": 1286150.014215666,
+      "phase": "restart-A-policy",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286150.047300166,
+      "finished": 1286150.048553125,
+      "phase": "restart-A-policy",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286150.080231833,
+      "finished": 1286150.081339791,
+      "phase": "restart-A-policy",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286150.116405291,
+      "finished": 1286150.117444291,
+      "phase": "restart-A-policy",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286150.152114833,
+      "finished": 1286150.1531255,
+      "phase": "restart-A-policy",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286150.184347375,
+      "finished": 1286150.185587916,
+      "phase": "restart-A-policy",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286150.216144625,
+      "finished": 1286150.217259083,
+      "phase": "restart-A-policy",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286150.24830125,
+      "finished": 1286150.249362625,
+      "phase": "restart-A-policy",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286150.280096375,
+      "finished": 1286150.281227833,
+      "phase": "restart-A-policy",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286150.3161585,
+      "finished": 1286150.317268166,
+      "phase": "restart-A-policy",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286150.347939541,
+      "finished": 1286150.348900875,
+      "phase": "restart-A-policy",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286150.382344666,
+      "finished": 1286150.383505583,
+      "phase": "restart-A-policy",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286150.4147715,
+      "finished": 1286150.415002125,
+      "phase": "restart-A-policy",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286150.450065291,
+      "finished": 1286150.450894375,
+      "phase": "restart-A-policy",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286150.485437625,
+      "finished": 1286150.486410291,
+      "phase": "restart-A-policy",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286150.518444833,
+      "finished": 1286150.519585291,
+      "phase": "restart-A-policy",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286150.554236083,
+      "finished": 1286150.555655541,
+      "phase": "restart-A-policy",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286150.589118291,
+      "finished": 1286150.589895875,
+      "phase": "restart-A-policy",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286150.620724625,
+      "finished": 1286150.62356625,
+      "phase": "restart-A-policy",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286150.655299958,
+      "finished": 1286150.658176708,
+      "phase": "restart-A-policy",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286150.691151416,
+      "finished": 1286150.691580375,
+      "phase": "restart-A-policy",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286150.726622333,
+      "finished": 1286150.726830708,
+      "phase": "restart-A-policy",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286150.760726208,
+      "finished": 1286150.7609445,
+      "phase": "restart-A-policy",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286150.795268291,
+      "finished": 1286150.795565375,
+      "phase": "restart-A-policy",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286150.829598166,
+      "finished": 1286150.829988125,
+      "phase": "restart-A-policy",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286150.865054458,
+      "finished": 1286150.865796541,
+      "phase": "restart-A-policy",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286150.898807791,
+      "finished": 1286150.900001625,
+      "phase": "restart-A-policy",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286150.9351215,
+      "finished": 1286150.936430583,
+      "phase": "restart-A-policy",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286150.971505333,
+      "finished": 1286150.972719,
+      "phase": "restart-A-policy",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286151.005408041,
+      "finished": 1286151.005699708,
+      "phase": "restart-A-policy",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286152.515097,
+      "finished": 1286152.516724916,
+      "phase": "leader-failure",
+      "error": "[Errno 61] Connection refused",
+      "type": "ConnectionRefusedError"
+    },
+    {
+      "started": 1286152.551792666,
+      "finished": 1286152.553021875,
+      "phase": "leader-failure",
+      "error": "[Errno 61] Connection refused",
+      "type": "ConnectionRefusedError"
+    },
+    {
+      "started": 1286152.588072666,
+      "finished": 1286152.589410916,
+      "phase": "leader-failure",
+      "error": "[Errno 61] Connection refused",
+      "type": "ConnectionRefusedError"
+    },
+    {
+      "started": 1286152.624499166,
+      "finished": 1286152.627286916,
+      "phase": "leader-failure",
+      "error": "[Errno 61] Connection refused",
+      "type": "ConnectionRefusedError"
+    },
+    {
+      "started": 1286152.662401541,
+      "finished": 1286152.66709625,
+      "phase": "leader-failure",
+      "error": "[Errno 61] Connection refused",
+      "type": "ConnectionRefusedError"
+    },
+    {
+      "started": 1286152.69744,
+      "finished": 1286152.700866208,
+      "phase": "leader-failure",
+      "error": "[Errno 61] Connection refused",
+      "type": "ConnectionRefusedError"
+    },
+    {
+      "started": 1286152.73508275,
+      "finished": 1286152.740156291,
+      "phase": "leader-failure",
+      "error": "[Errno 61] Connection refused",
+      "type": "ConnectionRefusedError"
+    },
+    {
+      "started": 1286152.773919875,
+      "finished": 1286152.778230875,
+      "phase": "leader-failure",
+      "error": "[Errno 61] Connection refused",
+      "type": "ConnectionRefusedError"
+    },
+    {
+      "started": 1286152.813334291,
+      "finished": 1286152.817561,
+      "phase": "leader-failure",
+      "error": "[Errno 61] Connection refused",
+      "type": "ConnectionRefusedError"
+    },
+    {
+      "started": 1286152.851481125,
+      "finished": 1286152.856442541,
+      "phase": "leader-failure",
+      "error": "[Errno 61] Connection refused",
+      "type": "ConnectionRefusedError"
+    },
+    {
+      "started": 1286152.890356833,
+      "finished": 1286152.89359275,
+      "phase": "leader-failure",
+      "error": "[Errno 61] Connection refused",
+      "type": "ConnectionRefusedError"
+    },
+    {
+      "started": 1286152.925457666,
+      "finished": 1286152.927933041,
+      "phase": "leader-failure",
+      "error": "[Errno 61] Connection refused",
+      "type": "ConnectionRefusedError"
+    },
+    {
+      "started": 1286152.96145125,
+      "finished": 1286152.964299208,
+      "phase": "leader-failure",
+      "error": "[Errno 61] Connection refused",
+      "type": "ConnectionRefusedError"
+    },
+    {
+      "started": 1286152.995282541,
+      "finished": 1286152.999920666,
+      "phase": "leader-failure",
+      "error": "[Errno 61] Connection refused",
+      "type": "ConnectionRefusedError"
+    },
+    {
+      "started": 1286153.035029125,
+      "finished": 1286153.036385291,
+      "phase": "leader-failure",
+      "error": "[Errno 61] Connection refused",
+      "type": "ConnectionRefusedError"
+    },
+    {
+      "started": 1286153.071440333,
+      "finished": 1286153.071679125,
+      "phase": "leader-failure",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286153.1031605,
+      "finished": 1286153.103299041,
+      "phase": "leader-failure",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286153.138324791,
+      "finished": 1286153.138495125,
+      "phase": "leader-failure",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286153.173526916,
+      "finished": 1286153.173877041,
+      "phase": "leader-failure",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286153.204767958,
+      "finished": 1286153.206350916,
+      "phase": "leader-failure",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286153.240558625,
+      "finished": 1286153.244193875,
+      "phase": "leader-failure",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286153.278108583,
+      "finished": 1286153.279134291,
+      "phase": "leader-failure",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286153.309643583,
+      "finished": 1286153.310658958,
+      "phase": "leader-failure",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286153.344903291,
+      "finished": 1286153.3459595,
+      "phase": "leader-failure",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286153.377978875,
+      "finished": 1286153.37909775,
+      "phase": "leader-failure",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286153.412172166,
+      "finished": 1286153.412989583,
+      "phase": "leader-failure",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286153.443736041,
+      "finished": 1286153.444216291,
+      "phase": "leader-failure",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286153.477764208,
+      "finished": 1286153.47846375,
+      "phase": "leader-failure",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286153.513646916,
+      "finished": 1286153.514431375,
+      "phase": "leader-failure",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286153.549071375,
+      "finished": 1286153.549844875,
+      "phase": "leader-failure",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286153.584928625,
+      "finished": 1286153.586074041,
+      "phase": "leader-failure",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286153.618190541,
+      "finished": 1286153.618593291,
+      "phase": "leader-failure",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286153.652028291,
+      "finished": 1286153.652631166,
+      "phase": "leader-failure",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286153.683936333,
+      "finished": 1286153.68466675,
+      "phase": "leader-failure",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286153.714783166,
+      "finished": 1286153.715051791,
+      "phase": "leader-failure",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286153.750139125,
+      "finished": 1286153.751195666,
+      "phase": "leader-failure",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286153.786264791,
+      "finished": 1286153.786769208,
+      "phase": "leader-failure",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286153.821825666,
+      "finished": 1286153.822208875,
+      "phase": "leader-failure",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286153.857096291,
+      "finished": 1286153.857643875,
+      "phase": "leader-failure",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286153.893182416,
+      "finished": 1286153.893905875,
+      "phase": "leader-failure",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286153.92896075,
+      "finished": 1286153.929544958,
+      "phase": "leader-failure",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286153.964615208,
+      "finished": 1286153.965517875,
+      "phase": "leader-failure",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286154.000597666,
+      "finished": 1286154.001116208,
+      "phase": "leader-failure",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286154.036185833,
+      "finished": 1286154.037131541,
+      "phase": "leader-failure",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286154.069796458,
+      "finished": 1286154.070681416,
+      "phase": "leader-failure",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286154.105759875,
+      "finished": 1286154.106472,
+      "phase": "leader-failure",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286154.141483458,
+      "finished": 1286154.142436666,
+      "phase": "leader-failure",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286154.173765791,
+      "finished": 1286154.174400166,
+      "phase": "leader-failure",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286154.20710225,
+      "finished": 1286154.207807583,
+      "phase": "leader-failure",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286154.239675416,
+      "finished": 1286154.24055825,
+      "phase": "leader-failure",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286154.274554125,
+      "finished": 1286154.278998708,
+      "phase": "leader-failure",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286154.314062125,
+      "finished": 1286154.314641,
+      "phase": "leader-failure",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286154.349686041,
+      "finished": 1286154.350123208,
+      "phase": "leader-failure",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286154.380656166,
+      "finished": 1286154.381197666,
+      "phase": "leader-failure",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286154.412448583,
+      "finished": 1286154.412895583,
+      "phase": "leader-failure",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286154.447957083,
+      "finished": 1286154.448420458,
+      "phase": "leader-failure",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286154.483466,
+      "finished": 1286154.483993416,
+      "phase": "leader-failure",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286154.518066625,
+      "finished": 1286154.518639208,
+      "phase": "leader-failure",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286154.553697416,
+      "finished": 1286154.554512041,
+      "phase": "leader-failure",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286154.589571083,
+      "finished": 1286154.590607083,
+      "phase": "leader-failure",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286154.6239815,
+      "finished": 1286154.624901375,
+      "phase": "leader-failure",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286154.657238583,
+      "finished": 1286154.660086416,
+      "phase": "leader-failure",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286154.693416083,
+      "finished": 1286154.693670833,
+      "phase": "leader-failure",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286154.729049291,
+      "finished": 1286154.730476875,
+      "phase": "leader-failure",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286154.760654625,
+      "finished": 1286154.761614125,
+      "phase": "leader-failure",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286154.7936235,
+      "finished": 1286154.79426625,
+      "phase": "leader-failure",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286154.829331125,
+      "finished": 1286154.829866166,
+      "phase": "leader-failure",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286154.864914708,
+      "finished": 1286154.8653625,
+      "phase": "leader-failure",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286154.900444,
+      "finished": 1286154.901314208,
+      "phase": "leader-failure",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286154.936386875,
+      "finished": 1286154.9370655,
+      "phase": "leader-failure",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286154.971399291,
+      "finished": 1286154.972267791,
+      "phase": "leader-failure",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286155.007314375,
+      "finished": 1286155.007806666,
+      "phase": "leader-failure",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286155.04288775,
+      "finished": 1286155.043760583,
+      "phase": "leader-failure",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286155.078825791,
+      "finished": 1286155.079418333,
+      "phase": "leader-failure",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286155.112125791,
+      "finished": 1286155.112943583,
+      "phase": "leader-failure",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286155.148016541,
+      "finished": 1286155.148960833,
+      "phase": "leader-failure",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286155.184035041,
+      "finished": 1286155.184593125,
+      "phase": "leader-failure",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286155.218830916,
+      "finished": 1286155.219547375,
+      "phase": "leader-failure",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286155.253016958,
+      "finished": 1286155.25375025,
+      "phase": "leader-failure",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286155.288821416,
+      "finished": 1286155.289486416,
+      "phase": "leader-failure",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286155.323772791,
+      "finished": 1286155.324625416,
+      "phase": "leader-failure",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286155.35749125,
+      "finished": 1286155.358245375,
+      "phase": "leader-failure",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286155.388890958,
+      "finished": 1286155.389577875,
+      "phase": "leader-failure",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286155.424653208,
+      "finished": 1286155.425235958,
+      "phase": "leader-failure",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286155.460307208,
+      "finished": 1286155.460904791,
+      "phase": "leader-failure",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286155.49596775,
+      "finished": 1286155.496737041,
+      "phase": "leader-failure",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286155.531005083,
+      "finished": 1286155.532201333,
+      "phase": "leader-failure",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286155.56616725,
+      "finished": 1286155.566922208,
+      "phase": "leader-failure",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286155.60199175,
+      "finished": 1286155.602977291,
+      "phase": "leader-failure",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286155.637420416,
+      "finished": 1286155.63813375,
+      "phase": "leader-failure",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286155.670756875,
+      "finished": 1286155.671330375,
+      "phase": "leader-failure",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286155.706394375,
+      "finished": 1286155.706940625,
+      "phase": "leader-failure",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286155.741498166,
+      "finished": 1286155.742277291,
+      "phase": "leader-failure",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286155.775405541,
+      "finished": 1286155.776212208,
+      "phase": "leader-failure",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286155.808739541,
+      "finished": 1286155.809499833,
+      "phase": "leader-failure",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286155.844566166,
+      "finished": 1286155.845305875,
+      "phase": "leader-failure",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286155.880141833,
+      "finished": 1286155.880961875,
+      "phase": "leader-failure",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286155.916025666,
+      "finished": 1286155.916793625,
+      "phase": "leader-failure",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286155.951873208,
+      "finished": 1286155.952669958,
+      "phase": "leader-failure",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286155.987425625,
+      "finished": 1286155.988234375,
+      "phase": "leader-failure",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286156.019164125,
+      "finished": 1286156.019834833,
+      "phase": "leader-failure",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286156.054915541,
+      "finished": 1286156.055658916,
+      "phase": "leader-failure",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286156.090746791,
+      "finished": 1286156.091698916,
+      "phase": "leader-failure",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286156.125501583,
+      "finished": 1286156.126365041,
+      "phase": "leader-failure",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286156.157053875,
+      "finished": 1286156.157764666,
+      "phase": "leader-failure",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286156.191187875,
+      "finished": 1286156.191959,
+      "phase": "leader-failure",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286156.223587916,
+      "finished": 1286156.226978083,
+      "phase": "leader-failure",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286156.263727666,
+      "finished": 1286156.264363083,
+      "phase": "leader-failure",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286156.296177916,
+      "finished": 1286156.296859,
+      "phase": "leader-failure",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286156.331946625,
+      "finished": 1286156.332631166,
+      "phase": "leader-failure",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286156.367759458,
+      "finished": 1286156.36835225,
+      "phase": "leader-failure",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286156.403420666,
+      "finished": 1286156.404013375,
+      "phase": "leader-failure",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286156.434779583,
+      "finished": 1286156.435143416,
+      "phase": "leader-failure",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286156.46846725,
+      "finished": 1286156.469024375,
+      "phase": "leader-failure",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286156.504095416,
+      "finished": 1286156.505011,
+      "phase": "leader-failure",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286156.536068083,
+      "finished": 1286156.536784375,
+      "phase": "leader-failure",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286156.571865375,
+      "finished": 1286156.572792458,
+      "phase": "leader-failure",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286156.605579041,
+      "finished": 1286156.60627525,
+      "phase": "leader-failure",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286156.641372375,
+      "finished": 1286156.642969166,
+      "phase": "leader-failure",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286156.6737645,
+      "finished": 1286156.674754625,
+      "phase": "leader-failure",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286156.708451208,
+      "finished": 1286156.709450625,
+      "phase": "leader-failure",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286156.744567208,
+      "finished": 1286156.745463416,
+      "phase": "leader-failure",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286156.778652708,
+      "finished": 1286156.779302708,
+      "phase": "leader-failure",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286156.814352416,
+      "finished": 1286156.814726708,
+      "phase": "leader-failure",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286156.849781125,
+      "finished": 1286156.850161875,
+      "phase": "leader-failure",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286156.885212458,
+      "finished": 1286156.885734583,
+      "phase": "leader-failure",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286156.920763,
+      "finished": 1286156.9215895,
+      "phase": "leader-failure",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286156.956666958,
+      "finished": 1286156.95736275,
+      "phase": "leader-failure",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286156.987436333,
+      "finished": 1286156.988152708,
+      "phase": "leader-failure",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286157.020015375,
+      "finished": 1286157.020602958,
+      "phase": "leader-failure",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286157.055657875,
+      "finished": 1286157.056230041,
+      "phase": "leader-failure",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286157.090441208,
+      "finished": 1286157.091482,
+      "phase": "leader-failure",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286157.123777916,
+      "finished": 1286157.12469125,
+      "phase": "leader-failure",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286157.157062625,
+      "finished": 1286157.157845791,
+      "phase": "leader-failure",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286157.191578041,
+      "finished": 1286157.192393333,
+      "phase": "leader-failure",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286157.223767666,
+      "finished": 1286157.224673291,
+      "phase": "leader-failure",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286157.25799025,
+      "finished": 1286157.258575833,
+      "phase": "leader-failure",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286157.293659541,
+      "finished": 1286157.294479166,
+      "phase": "leader-failure",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286157.32955775,
+      "finished": 1286157.33010475,
+      "phase": "leader-failure",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286157.365181458,
+      "finished": 1286157.365812458,
+      "phase": "leader-failure",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286157.398918166,
+      "finished": 1286157.399679625,
+      "phase": "leader-failure",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286157.434756291,
+      "finished": 1286157.435499708,
+      "phase": "leader-failure",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286157.468776958,
+      "finished": 1286157.469377041,
+      "phase": "leader-failure",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286157.503198958,
+      "finished": 1286157.50422375,
+      "phase": "leader-failure",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286157.539322166,
+      "finished": 1286157.540204541,
+      "phase": "leader-failure",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286157.573644,
+      "finished": 1286157.574589791,
+      "phase": "leader-failure",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286157.607097208,
+      "finished": 1286157.607849125,
+      "phase": "leader-failure",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286157.640419666,
+      "finished": 1286157.640980416,
+      "phase": "leader-failure",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286157.673574208,
+      "finished": 1286157.674127791,
+      "phase": "leader-failure",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286157.709218916,
+      "finished": 1286157.709920375,
+      "phase": "leader-failure",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286157.740085625,
+      "finished": 1286157.740357083,
+      "phase": "leader-failure",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286157.774975,
+      "finished": 1286157.77548375,
+      "phase": "leader-failure",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286157.8070795,
+      "finished": 1286157.807623083,
+      "phase": "leader-failure",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286157.838995041,
+      "finished": 1286157.840299458,
+      "phase": "leader-failure",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286157.875743791,
+      "finished": 1286157.876376208,
+      "phase": "leader-failure",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286157.907113166,
+      "finished": 1286157.907783583,
+      "phase": "leader-failure",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286157.938672625,
+      "finished": 1286157.939685708,
+      "phase": "leader-failure",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286157.974783,
+      "finished": 1286157.976327791,
+      "phase": "leader-failure",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286158.01105175,
+      "finished": 1286158.011741416,
+      "phase": "leader-failure",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286158.046465958,
+      "finished": 1286158.047193208,
+      "phase": "leader-failure",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286158.077327708,
+      "finished": 1286158.078329875,
+      "phase": "leader-failure",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286158.11340825,
+      "finished": 1286158.114133375,
+      "phase": "leader-failure",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286158.147210875,
+      "finished": 1286158.148034208,
+      "phase": "leader-failure",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286158.17982525,
+      "finished": 1286158.181041291,
+      "phase": "leader-failure",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286158.21335375,
+      "finished": 1286158.214072791,
+      "phase": "leader-failure",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286158.249149958,
+      "finished": 1286158.250044041,
+      "phase": "leader-failure",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286158.285122291,
+      "finished": 1286158.285690583,
+      "phase": "leader-failure",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286158.316154708,
+      "finished": 1286158.31681575,
+      "phase": "leader-failure",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286158.348695291,
+      "finished": 1286158.34944525,
+      "phase": "leader-failure",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286158.384364708,
+      "finished": 1286158.384974375,
+      "phase": "leader-failure",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286158.420076333,
+      "finished": 1286158.421022875,
+      "phase": "leader-failure",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286158.456105,
+      "finished": 1286158.456868375,
+      "phase": "leader-failure",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286158.490360208,
+      "finished": 1286158.491127875,
+      "phase": "leader-failure",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286158.526223208,
+      "finished": 1286158.526734916,
+      "phase": "leader-failure",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286158.5597895,
+      "finished": 1286158.560558041,
+      "phase": "leader-failure",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286158.595806541,
+      "finished": 1286158.59657075,
+      "phase": "leader-failure",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286158.631648333,
+      "finished": 1286158.632206541,
+      "phase": "leader-failure",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286158.667280041,
+      "finished": 1286158.668089833,
+      "phase": "leader-failure",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286158.702333875,
+      "finished": 1286158.702988166,
+      "phase": "leader-failure",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286158.738087625,
+      "finished": 1286158.738916208,
+      "phase": "leader-failure",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286158.774116,
+      "finished": 1286158.775037125,
+      "phase": "leader-failure",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286158.807090458,
+      "finished": 1286158.807676625,
+      "phase": "leader-failure",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286158.842751708,
+      "finished": 1286158.843415333,
+      "phase": "leader-failure",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286158.878501541,
+      "finished": 1286158.879198333,
+      "phase": "leader-failure",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286158.914271791,
+      "finished": 1286158.9148805,
+      "phase": "leader-failure",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286158.945263541,
+      "finished": 1286158.945713458,
+      "phase": "leader-failure",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286158.980764,
+      "finished": 1286158.9809525,
+      "phase": "leader-failure",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286159.015778875,
+      "finished": 1286159.016360541,
+      "phase": "leader-failure",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286159.049808166,
+      "finished": 1286159.050392708,
+      "phase": "leader-failure",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286159.081299625,
+      "finished": 1286159.081963708,
+      "phase": "leader-failure",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286159.117039416,
+      "finished": 1286159.117631791,
+      "phase": "leader-failure",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286159.152252333,
+      "finished": 1286159.153068875,
+      "phase": "leader-failure",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286159.187538083,
+      "finished": 1286159.188548041,
+      "phase": "leader-failure",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286159.220886958,
+      "finished": 1286159.221464583,
+      "phase": "leader-failure",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286159.256284791,
+      "finished": 1286159.257137458,
+      "phase": "leader-failure",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286159.2893715,
+      "finished": 1286159.290657,
+      "phase": "leader-failure",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286159.32445225,
+      "finished": 1286159.325182125,
+      "phase": "leader-failure",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286159.358754125,
+      "finished": 1286159.359424,
+      "phase": "leader-failure",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286159.389956541,
+      "finished": 1286159.390570125,
+      "phase": "leader-failure",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286159.425909625,
+      "finished": 1286159.42657525,
+      "phase": "leader-failure",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286159.461629375,
+      "finished": 1286159.46239825,
+      "phase": "leader-failure",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286159.497471833,
+      "finished": 1286159.498244208,
+      "phase": "leader-failure",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286159.530113708,
+      "finished": 1286159.531022,
+      "phase": "leader-failure",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286159.564196833,
+      "finished": 1286159.564750166,
+      "phase": "leader-failure",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286159.599821458,
+      "finished": 1286159.600622875,
+      "phase": "leader-failure",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286159.635698625,
+      "finished": 1286159.636597291,
+      "phase": "leader-failure",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286159.671668083,
+      "finished": 1286159.672563916,
+      "phase": "leader-failure",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286159.70623975,
+      "finished": 1286159.706978666,
+      "phase": "leader-failure",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286159.74141875,
+      "finished": 1286159.742067541,
+      "phase": "leader-failure",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286159.777127416,
+      "finished": 1286159.777755583,
+      "phase": "leader-failure",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286159.811913625,
+      "finished": 1286159.812601791,
+      "phase": "leader-failure",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286159.845298875,
+      "finished": 1286159.845975875,
+      "phase": "leader-failure",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286159.881043375,
+      "finished": 1286159.882323541,
+      "phase": "leader-failure",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286159.917399541,
+      "finished": 1286159.917905708,
+      "phase": "leader-failure",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286159.950666708,
+      "finished": 1286159.951431333,
+      "phase": "leader-failure",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286159.984192791,
+      "finished": 1286159.98511825,
+      "phase": "leader-failure",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286160.0202685,
+      "finished": 1286160.020858541,
+      "phase": "leader-failure",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286160.055324375,
+      "finished": 1286160.056185625,
+      "phase": "leader-failure",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286160.091257833,
+      "finished": 1286160.09199,
+      "phase": "leader-failure",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286160.1263475,
+      "finished": 1286160.126847,
+      "phase": "leader-failure",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286160.161906333,
+      "finished": 1286160.162633125,
+      "phase": "leader-failure",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286160.197482125,
+      "finished": 1286160.198722291,
+      "phase": "leader-failure",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286160.228969416,
+      "finished": 1286160.229716041,
+      "phase": "leader-failure",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286160.264799,
+      "finished": 1286160.265641583,
+      "phase": "leader-failure",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286160.298384083,
+      "finished": 1286160.299007958,
+      "phase": "leader-failure",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286160.334073416,
+      "finished": 1286160.334810916,
+      "phase": "leader-failure",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286160.366332958,
+      "finished": 1286160.367143666,
+      "phase": "leader-failure",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286160.402217,
+      "finished": 1286160.402870875,
+      "phase": "leader-failure",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286160.436895875,
+      "finished": 1286160.437478333,
+      "phase": "leader-failure",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286160.472550416,
+      "finished": 1286160.473232666,
+      "phase": "leader-failure",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286160.508293208,
+      "finished": 1286160.508955791,
+      "phase": "leader-failure",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286160.541606208,
+      "finished": 1286160.542400458,
+      "phase": "leader-failure",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286160.576132125,
+      "finished": 1286160.57682125,
+      "phase": "leader-failure",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286160.6069365,
+      "finished": 1286160.607749125,
+      "phase": "leader-failure",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286160.641063791,
+      "finished": 1286160.642082291,
+      "phase": "leader-failure",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286160.673634125,
+      "finished": 1286160.674439375,
+      "phase": "leader-failure",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286160.70951225,
+      "finished": 1286160.710299,
+      "phase": "leader-failure",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286160.743712583,
+      "finished": 1286160.744388625,
+      "phase": "leader-failure",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286160.778572166,
+      "finished": 1286160.779318375,
+      "phase": "leader-failure",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286160.811941583,
+      "finished": 1286160.812816583,
+      "phase": "leader-failure",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286160.845297833,
+      "finished": 1286160.845859416,
+      "phase": "leader-failure",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286160.880934166,
+      "finished": 1286160.881682791,
+      "phase": "leader-failure",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286160.916751166,
+      "finished": 1286160.917528166,
+      "phase": "leader-failure",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286160.952599916,
+      "finished": 1286160.953180958,
+      "phase": "leader-failure",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286160.987416875,
+      "finished": 1286160.9882805,
+      "phase": "leader-failure",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286161.020757791,
+      "finished": 1286161.021540541,
+      "phase": "leader-failure",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286161.0558135,
+      "finished": 1286161.05668075,
+      "phase": "leader-failure",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286161.088199458,
+      "finished": 1286161.088398458,
+      "phase": "leader-failure",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286161.123434041,
+      "finished": 1286161.123762208,
+      "phase": "leader-failure",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286161.158853625,
+      "finished": 1286161.159732958,
+      "phase": "leader-failure",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286161.190419166,
+      "finished": 1286161.191140666,
+      "phase": "leader-failure",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286161.224609708,
+      "finished": 1286161.225422083,
+      "phase": "leader-failure",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286161.260482958,
+      "finished": 1286161.261061,
+      "phase": "leader-failure",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286161.29164725,
+      "finished": 1286161.292198,
+      "phase": "leader-failure",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286161.322853125,
+      "finished": 1286161.323638458,
+      "phase": "leader-failure",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286161.35802875,
+      "finished": 1286161.358591708,
+      "phase": "leader-failure",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286161.390427541,
+      "finished": 1286161.391138375,
+      "phase": "leader-failure",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286161.4229715,
+      "finished": 1286161.4236245,
+      "phase": "leader-failure",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286161.4587055,
+      "finished": 1286161.4596455,
+      "phase": "leader-failure",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286161.490422958,
+      "finished": 1286161.491177083,
+      "phase": "leader-failure",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286161.526234125,
+      "finished": 1286161.527007,
+      "phase": "leader-failure",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286161.562078083,
+      "finished": 1286161.563158,
+      "phase": "leader-failure",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286161.596016125,
+      "finished": 1286161.596752416,
+      "phase": "leader-failure",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286161.631847666,
+      "finished": 1286161.632544625,
+      "phase": "leader-failure",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286161.667602458,
+      "finished": 1286161.668271041,
+      "phase": "leader-failure",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286161.703335833,
+      "finished": 1286161.7039685,
+      "phase": "leader-failure",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286161.739034083,
+      "finished": 1286161.739646333,
+      "phase": "leader-failure",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286161.771797916,
+      "finished": 1286161.772510458,
+      "phase": "leader-failure",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286161.807596375,
+      "finished": 1286161.811404416,
+      "phase": "leader-failure",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286161.845245833,
+      "finished": 1286161.845983416,
+      "phase": "leader-failure",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286161.87981925,
+      "finished": 1286161.880483,
+      "phase": "leader-failure",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286161.914817083,
+      "finished": 1286161.915449375,
+      "phase": "leader-failure",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286161.950519958,
+      "finished": 1286161.951293458,
+      "phase": "leader-failure",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286161.986461625,
+      "finished": 1286161.98748325,
+      "phase": "leader-failure",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286162.022555333,
+      "finished": 1286162.023336,
+      "phase": "leader-failure",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286162.056099291,
+      "finished": 1286162.05688,
+      "phase": "leader-failure",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286162.089762041,
+      "finished": 1286162.0904355,
+      "phase": "leader-failure",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286162.122659125,
+      "finished": 1286162.123448458,
+      "phase": "leader-failure",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286162.15710725,
+      "finished": 1286162.158011916,
+      "phase": "leader-failure",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286162.19126675,
+      "finished": 1286162.191948666,
+      "phase": "leader-failure",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286162.223565791,
+      "finished": 1286162.22446475,
+      "phase": "leader-failure",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286162.259547291,
+      "finished": 1286162.26074775,
+      "phase": "leader-failure",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286162.295815375,
+      "finished": 1286162.296615166,
+      "phase": "leader-failure",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286162.330117875,
+      "finished": 1286162.330867333,
+      "phase": "leader-failure",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286162.363399375,
+      "finished": 1286162.364539041,
+      "phase": "leader-failure",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286162.396325291,
+      "finished": 1286162.396870125,
+      "phase": "leader-failure",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286162.430129333,
+      "finished": 1286162.430892291,
+      "phase": "leader-failure",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286162.465035083,
+      "finished": 1286162.465899041,
+      "phase": "leader-failure",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286162.49860975,
+      "finished": 1286162.499237791,
+      "phase": "leader-failure",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286162.5318355,
+      "finished": 1286162.5326275,
+      "phase": "leader-failure",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286162.565169583,
+      "finished": 1286162.56588175,
+      "phase": "leader-failure",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286162.600559,
+      "finished": 1286162.601076208,
+      "phase": "leader-failure",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286162.635314,
+      "finished": 1286162.636085458,
+      "phase": "leader-failure",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286162.670746083,
+      "finished": 1286162.671485916,
+      "phase": "leader-failure",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286162.70592525,
+      "finished": 1286162.7064815,
+      "phase": "leader-failure",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286162.741558875,
+      "finished": 1286162.742138875,
+      "phase": "leader-failure",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286162.773063958,
+      "finished": 1286162.773598375,
+      "phase": "leader-failure",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286162.806465125,
+      "finished": 1286162.807810541,
+      "phase": "leader-failure",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286162.840450083,
+      "finished": 1286162.841093083,
+      "phase": "leader-failure",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286162.876174416,
+      "finished": 1286162.876934,
+      "phase": "leader-failure",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286162.91198525,
+      "finished": 1286162.912742875,
+      "phase": "leader-failure",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286162.944150041,
+      "finished": 1286162.944724041,
+      "phase": "leader-failure",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286162.979793125,
+      "finished": 1286162.980334875,
+      "phase": "leader-failure",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286163.01394525,
+      "finished": 1286163.014433416,
+      "phase": "leader-failure",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286163.04948925,
+      "finished": 1286163.050256125,
+      "phase": "leader-failure",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286163.084369041,
+      "finished": 1286163.085029375,
+      "phase": "leader-failure",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286163.120104625,
+      "finished": 1286163.120804041,
+      "phase": "leader-failure",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286163.155895333,
+      "finished": 1286163.156725291,
+      "phase": "leader-failure",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286163.187412333,
+      "finished": 1286163.188132916,
+      "phase": "leader-failure",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286163.223506958,
+      "finished": 1286163.224547916,
+      "phase": "leader-failure",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286163.259619166,
+      "finished": 1286163.260017958,
+      "phase": "leader-failure",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286163.291154833,
+      "finished": 1286163.291729166,
+      "phase": "leader-failure",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286163.326967416,
+      "finished": 1286163.328061333,
+      "phase": "leader-failure",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286163.363137666,
+      "finished": 1286163.363950041,
+      "phase": "leader-failure",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286163.399033208,
+      "finished": 1286163.399901833,
+      "phase": "leader-failure",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286163.434977625,
+      "finished": 1286163.435768458,
+      "phase": "leader-failure",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286163.4707485,
+      "finished": 1286163.471712416,
+      "phase": "leader-failure",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286163.504626708,
+      "finished": 1286163.505258041,
+      "phase": "leader-failure",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286163.54033075,
+      "finished": 1286163.541187375,
+      "phase": "leader-failure",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286163.57626275,
+      "finished": 1286163.576930125,
+      "phase": "leader-failure",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286163.611994625,
+      "finished": 1286163.61272675,
+      "phase": "leader-failure",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286163.64779375,
+      "finished": 1286163.648357916,
+      "phase": "leader-failure",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286163.678570083,
+      "finished": 1286163.679067666,
+      "phase": "leader-failure",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286163.713415916,
+      "finished": 1286163.714161125,
+      "phase": "leader-failure",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286163.749255958,
+      "finished": 1286163.749867625,
+      "phase": "leader-failure",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286163.7849265,
+      "finished": 1286163.785508208,
+      "phase": "leader-failure",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286163.820236208,
+      "finished": 1286163.820948208,
+      "phase": "leader-failure",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286163.856037958,
+      "finished": 1286163.856755333,
+      "phase": "leader-failure",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286163.890004333,
+      "finished": 1286163.89080775,
+      "phase": "leader-failure",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286163.925923416,
+      "finished": 1286163.926448208,
+      "phase": "leader-failure",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286163.960783625,
+      "finished": 1286163.961384791,
+      "phase": "leader-failure",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286163.99646175,
+      "finished": 1286163.997046416,
+      "phase": "leader-failure",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286164.032107541,
+      "finished": 1286164.032869958,
+      "phase": "leader-failure",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286164.066047875,
+      "finished": 1286164.066799083,
+      "phase": "leader-failure",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286164.101858375,
+      "finished": 1286164.102507333,
+      "phase": "leader-failure",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286164.137412666,
+      "finished": 1286164.138285375,
+      "phase": "leader-failure",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286164.173424791,
+      "finished": 1286164.174273625,
+      "phase": "leader-failure",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286164.206874,
+      "finished": 1286164.207723666,
+      "phase": "leader-failure",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286164.242811541,
+      "finished": 1286164.243493166,
+      "phase": "leader-failure",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286164.274263625,
+      "finished": 1286164.274823708,
+      "phase": "leader-failure",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286164.307079583,
+      "finished": 1286164.307860083,
+      "phase": "leader-failure",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286164.342985875,
+      "finished": 1286164.343919625,
+      "phase": "leader-failure",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286164.378977833,
+      "finished": 1286164.37968925,
+      "phase": "leader-failure",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286164.413653916,
+      "finished": 1286164.414896,
+      "phase": "leader-failure",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286164.449960875,
+      "finished": 1286164.450679208,
+      "phase": "leader-failure",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286164.484942625,
+      "finished": 1286164.485551666,
+      "phase": "leader-failure",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286164.52060475,
+      "finished": 1286164.521195,
+      "phase": "repair-C-strict",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286164.556062208,
+      "finished": 1286164.556723458,
+      "phase": "repair-C-strict",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286164.58740725,
+      "finished": 1286164.588242708,
+      "phase": "repair-C-strict",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286164.623334583,
+      "finished": 1286164.624146291,
+      "phase": "repair-C-strict",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286164.654445291,
+      "finished": 1286164.654742416,
+      "phase": "repair-C-strict",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286164.689917083,
+      "finished": 1286164.69027925,
+      "phase": "repair-C-strict",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286164.72530675,
+      "finished": 1286164.725382708,
+      "phase": "repair-C-strict",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286164.760396125,
+      "finished": 1286164.7604605,
+      "phase": "repair-C-strict",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286164.790769208,
+      "finished": 1286164.7908765,
+      "phase": "repair-C-strict",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286164.825889791,
+      "finished": 1286164.825962125,
+      "phase": "repair-C-strict",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286164.860094458,
+      "finished": 1286164.860151708,
+      "phase": "repair-C-strict",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286164.8909265,
+      "finished": 1286164.891001416,
+      "phase": "repair-C-strict",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286164.926023333,
+      "finished": 1286164.926153291,
+      "phase": "repair-C-strict",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286164.961177916,
+      "finished": 1286164.961325875,
+      "phase": "repair-C-strict",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286164.99634825,
+      "finished": 1286164.99647675,
+      "phase": "repair-C-strict",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286165.031490583,
+      "finished": 1286165.031625375,
+      "phase": "repair-C-strict",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286165.066697041,
+      "finished": 1286165.067438333,
+      "phase": "repair-C-strict",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286165.102570666,
+      "finished": 1286165.103573,
+      "phase": "repair-C-strict",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286165.137413541,
+      "finished": 1286165.138394333,
+      "phase": "repair-C-strict",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286165.173470041,
+      "finished": 1286165.174424416,
+      "phase": "repair-C-strict",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286165.207066625,
+      "finished": 1286165.20783525,
+      "phase": "repair-C-strict",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286165.24290025,
+      "finished": 1286165.243678791,
+      "phase": "repair-C-strict",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286165.2737545,
+      "finished": 1286165.274889166,
+      "phase": "repair-C-strict",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286165.309968916,
+      "finished": 1286165.31089725,
+      "phase": "repair-C-strict",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286165.345261833,
+      "finished": 1286165.346116,
+      "phase": "repair-C-strict",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286165.380608916,
+      "finished": 1286165.380878833,
+      "phase": "repair-C-strict",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286165.415046875,
+      "finished": 1286165.41557225,
+      "phase": "repair-C-strict",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286165.450626916,
+      "finished": 1286165.451376,
+      "phase": "repair-C-strict",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286165.484364666,
+      "finished": 1286165.485396208,
+      "phase": "repair-C-strict",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286165.520239166,
+      "finished": 1286165.521087291,
+      "phase": "repair-C-strict",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286165.556170041,
+      "finished": 1286165.557109291,
+      "phase": "repair-C-strict",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286165.591470416,
+      "finished": 1286165.592349458,
+      "phase": "repair-C-strict",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286165.627439625,
+      "finished": 1286165.628423166,
+      "phase": "repair-C-strict",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286165.664133,
+      "finished": 1286165.665421,
+      "phase": "repair-C-strict",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286165.697043416,
+      "finished": 1286165.697806,
+      "phase": "repair-C-strict",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286165.730668333,
+      "finished": 1286165.731334041,
+      "phase": "repair-C-strict",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286165.766395833,
+      "finished": 1286165.767155833,
+      "phase": "repair-C-strict",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286165.802208958,
+      "finished": 1286165.802861583,
+      "phase": "repair-C-strict",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286165.837787708,
+      "finished": 1286165.838539333,
+      "phase": "repair-C-strict",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286165.873615458,
+      "finished": 1286165.874463416,
+      "phase": "repair-C-strict",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286165.906191916,
+      "finished": 1286165.90750525,
+      "phase": "repair-C-strict",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286165.942031708,
+      "finished": 1286165.943081291,
+      "phase": "repair-C-strict",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286165.97816275,
+      "finished": 1286165.979292541,
+      "phase": "repair-C-strict",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286166.011778625,
+      "finished": 1286166.012634,
+      "phase": "repair-C-strict",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286166.047706625,
+      "finished": 1286166.048594833,
+      "phase": "repair-C-strict",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286166.083667,
+      "finished": 1286166.084551333,
+      "phase": "repair-C-strict",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286166.119630916,
+      "finished": 1286166.120897833,
+      "phase": "repair-C-strict",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286166.154088625,
+      "finished": 1286166.154995416,
+      "phase": "repair-C-strict",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286166.186756291,
+      "finished": 1286166.187689541,
+      "phase": "repair-C-strict",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286166.221059958,
+      "finished": 1286166.221704291,
+      "phase": "repair-C-strict",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286166.252738625,
+      "finished": 1286166.253497541,
+      "phase": "repair-C-strict",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286166.288566791,
+      "finished": 1286166.289569291,
+      "phase": "repair-C-strict",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286166.324500208,
+      "finished": 1286166.325814166,
+      "phase": "repair-C-strict",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286166.357096833,
+      "finished": 1286166.357834791,
+      "phase": "repair-C-strict",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286166.392902583,
+      "finished": 1286166.393596958,
+      "phase": "repair-C-strict",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286166.428579208,
+      "finished": 1286166.429173791,
+      "phase": "repair-C-strict",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286166.460516,
+      "finished": 1286166.46094125,
+      "phase": "repair-C-strict",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286166.492848958,
+      "finished": 1286166.493335041,
+      "phase": "repair-C-strict",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286166.528396083,
+      "finished": 1286166.529026125,
+      "phase": "repair-C-strict",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286166.564094208,
+      "finished": 1286166.564786375,
+      "phase": "repair-C-strict",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286166.595256875,
+      "finished": 1286166.595963125,
+      "phase": "repair-C-strict",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286166.631022791,
+      "finished": 1286166.63187475,
+      "phase": "repair-C-strict",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286166.662863375,
+      "finished": 1286166.66384075,
+      "phase": "repair-C-strict",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286166.698912375,
+      "finished": 1286166.699715083,
+      "phase": "repair-C-strict",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286166.734826291,
+      "finished": 1286166.735833625,
+      "phase": "repair-C-strict",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286166.770897958,
+      "finished": 1286166.771712041,
+      "phase": "repair-C-strict",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286166.80679375,
+      "finished": 1286166.807681916,
+      "phase": "repair-C-strict",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286166.838755333,
+      "finished": 1286166.839580041,
+      "phase": "repair-C-strict",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286166.874661583,
+      "finished": 1286166.876222416,
+      "phase": "repair-C-strict",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286166.911295458,
+      "finished": 1286166.912274708,
+      "phase": "repair-C-strict",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286166.942626708,
+      "finished": 1286166.945043541,
+      "phase": "repair-C-strict",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286166.979363833,
+      "finished": 1286166.980272583,
+      "phase": "repair-C-strict",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286167.011588375,
+      "finished": 1286167.012842458,
+      "phase": "repair-C-strict",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286167.047926625,
+      "finished": 1286167.048623208,
+      "phase": "repair-C-strict",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286167.079574291,
+      "finished": 1286167.08054875,
+      "phase": "repair-C-strict",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286167.115648875,
+      "finished": 1286167.116769,
+      "phase": "repair-C-strict",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286167.147760583,
+      "finished": 1286167.148946541,
+      "phase": "repair-C-strict",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286167.184041083,
+      "finished": 1286167.185179791,
+      "phase": "repair-C-strict",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286167.21575025,
+      "finished": 1286167.216755,
+      "phase": "repair-C-strict",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286167.251022583,
+      "finished": 1286167.251960708,
+      "phase": "repair-C-strict",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286167.28704925,
+      "finished": 1286167.288139666,
+      "phase": "repair-C-strict",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286167.322768375,
+      "finished": 1286167.323856958,
+      "phase": "repair-C-strict",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286167.358652583,
+      "finished": 1286167.359714333,
+      "phase": "repair-C-strict",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286167.389885166,
+      "finished": 1286167.391848958,
+      "phase": "repair-C-strict",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286167.426951,
+      "finished": 1286167.427855083,
+      "phase": "repair-C-strict",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286167.460231375,
+      "finished": 1286167.460714875,
+      "phase": "repair-C-strict",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286167.494707208,
+      "finished": 1286167.495434458,
+      "phase": "repair-C-strict",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286167.526280041,
+      "finished": 1286167.526568041,
+      "phase": "repair-C-strict",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286167.561620416,
+      "finished": 1286167.562064083,
+      "phase": "repair-C-strict",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286167.597112958,
+      "finished": 1286167.597711041,
+      "phase": "repair-C-strict",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286167.628136375,
+      "finished": 1286167.628605083,
+      "phase": "repair-C-strict",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286167.663698291,
+      "finished": 1286167.664672416,
+      "phase": "repair-C-strict",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    },
+    {
+      "started": 1286167.69974975,
+      "finished": 1286167.7001565,
+      "phase": "repair-C-strict",
+      "error": "NO_LEADER",
+      "type": "RuntimeError"
+    }
+  ],
+  "maximum_commit_gap_ms": 16784.20399990864,
+  "committed_history_checks": 3,
+  "passed": true,
+  "case": "rollout",
+  "trial": 1,
+  "seed": 20261105,
+  "elapsed_seconds": 31.576760541880503,
+  "controller_cpu_seconds": 1.699097,
+  "node_cpu_seconds": 7.399682
+}

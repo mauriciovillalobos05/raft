@@ -264,6 +264,43 @@ durations exclude randomized failure detection. Classical comparison workers
 can communicate with each other; the one-hybrid-node case measures whether the
 strict candidate can obtain a majority.
 
+## Randomized baseline and staged migration evaluation
+
+The November 5 rerun uses the corrected harness with fifteen trials per profile,
+randomized profile and concurrency order, 100 handshake samples per trial,
+five-second warmups and 30-second measurements. Forty-five configurations
+completed 93,141 verified transactions and 186,282 KV operations without workload
+errors. [The revised baseline](benchmarks/revised-results/REPORT.md) and
+[trial-level confidence intervals](benchmarks/revised-results/CONFIDENCE_INTERVALS.md)
+retain the raw samples and seeded schedule. At concurrency eight, the paired
+policy-minus-classical throughput difference was 0.182 KV operations/s with a
+95% bootstrap interval of [-1.326, 1.308].
+
+The [staged migration and peer recovery report](benchmarks/migration-results/REPORT.md)
+records forty process configurations in five randomized blocks, 839 verified
+transactions and seventy committed-history checks. Upgrading C before strict
+enforcement recovered after leader termination in five of five trials. Enforcing
+strict policy while C remained classical recovered in zero of five within the
+twelve-second observation window, followed by repair through C's upgrade.
+Mean largest commit gaps were 7.188 seconds and 17.804 seconds, respectively.
+
+With delay on the surviving B-C peer link, prewarmed pooled connections shortened
+election execution by 323.58 ms on average, with a paired 95% interval of
+[-330.99, -312.92] ms. The total verified-commit recovery difference had an
+interval spanning zero. Election execution includes the immediate leadership
+heartbeat. Native randomized election detection, graceful leader termination,
+and controller routing from status snapshots define the recovery measurement.
+Pooling is a benchmark adapter. The relay models delivery delay and recovery
+stalls on a single host. Completion markers and measurement-source hashes are
+retained in both run manifests. The earlier baseline remains archived separately.
+
+```bash
+python -m benchmarks.run --output benchmarks/revised-results --trials 15 --seed 20261105
+python -m benchmarks.revised_statistics benchmarks/revised-results
+python -m benchmarks.migration --output benchmarks/migration-results --trials 5 --seed 20261105
+python -m benchmarks.migration_report benchmarks/migration-results
+```
+
 ## Rollout and remaining boundaries
 
 Upgrade runtimes and use the diagnostic on every participating process. Deploy

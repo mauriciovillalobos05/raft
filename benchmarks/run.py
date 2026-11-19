@@ -11,6 +11,7 @@ import json
 import os
 from pathlib import Path
 import platform
+import random
 import statistics
 import subprocess
 import sys
@@ -65,7 +66,11 @@ def worker(args):
                                        "group": evidence["key_exchange_group"]})
                 result["handshakes"] = handshakes
                 result["election_ms"] = cluster.elect()
-            for concurrency in (1, 8):
+            concurrency_order = [1, 8]
+            random.Random(args.seed + args.trial).shuffle(concurrency_order)
+            result['parameters']['concurrency_order'] = concurrency_order
+            result['parameters']['random_seed'] = args.seed
+            for concurrency in concurrency_order:
                 EVIDENCE.reset()
                 with Cluster() as cluster:
                     cluster.probe_topology()
@@ -148,20 +153,30 @@ def coordinator(args):
         env = dict(os.environ, RAFT_AUTH_CONFIG=str(config))
         env.pop("RAFT_PQC_EVIDENCE", None)
         profiles = ["classical", "hybrid-preferred", "policy"]
+        rng = random.Random(args.seed)
+        manifest = {'seed': args.seed, 'trials_per_profile': args.trials,
+                    'duration_seconds': args.duration, 'warmup_seconds': args.warmup,
+                    'handshakes_per_trial': args.handshakes, 'schedule': [], 'complete': False}
         for trial in range(1, args.trials + 1):
-            order = profiles[(trial - 1) % 3:] + profiles[:(trial - 1) % 3]
+            order = profiles.copy()
+            rng.shuffle(order)
+            manifest['schedule'].append({'trial': trial, 'profiles': order})
+            (output / 'manifest.json').write_text(json.dumps(manifest, indent=2) + '\n')
             for profile in order:
                 fragment = output / f"{profile}-{trial}.json"
                 print(f"trial {trial}/{args.trials}: {profile} ({args.duration}s per concurrency)", flush=True)
                 command = [sys.executable, "-m", "security.launcher", "--profile", profile, "-m", "benchmarks.run",
                            "--worker", "--trial", str(trial), "--fragment", str(fragment),
-                           "--duration", str(args.duration), "--warmup", str(args.warmup), "--handshakes", str(args.handshakes)]
+                           "--duration", str(args.duration), "--warmup", str(args.warmup), "--handshakes", str(args.handshakes),
+                           "--seed", str(args.seed)]
                 completed = subprocess.run(command, env=env, capture_output=True, text=True)
                 if completed.returncode:
                     (output / "failure.log").write_text(completed.stdout + completed.stderr)
                     raise RuntimeError(f"Benchmark worker failed: {profile}; see {output / 'failure.log'}")
                 rows.append(json.loads(fragment.read_text()))
                 write_report(output, rows)
+        manifest['complete'] = True
+        (output / 'manifest.json').write_text(json.dumps(manifest, indent=2) + '\n')
 
 
 def write_report(output, results):
@@ -247,6 +262,7 @@ def main():
     parser.add_argument("--worker", action="store_true")
     parser.add_argument("--trial", type=int, default=1)
     parser.add_argument("--fragment")
+    parser.add_argument("--seed", type=int, default=20261105)
     args = parser.parse_args()
     if args.trials < 1 or args.duration <= 0 or args.warmup < 0 or args.handshakes < 1:
         parser.error("Invalid benchmark parameters")

@@ -1,0 +1,145 @@
+{
+  "seed": 20261105,
+  "trials_per_profile": 15,
+  "duration_seconds": 30.0,
+  "warmup_seconds": 5.0,
+  "handshakes_per_trial": 100,
+  "schedule": [
+    {
+      "trial": 1,
+      "profiles": [
+        "hybrid-preferred",
+        "policy",
+        "classical"
+      ]
+    },
+    {
+      "trial": 2,
+      "profiles": [
+        "hybrid-preferred",
+        "classical",
+        "policy"
+      ]
+    },
+    {
+      "trial": 3,
+      "profiles": [
+        "policy",
+        "classical",
+        "hybrid-preferred"
+      ]
+    },
+    {
+      "trial": 4,
+      "profiles": [
+        "classical",
+        "policy",
+        "hybrid-preferred"
+      ]
+    },
+    {
+      "trial": 5,
+      "profiles": [
+        "policy",
+        "hybrid-preferred",
+        "classical"
+      ]
+    },
+    {
+      "trial": 6,
+      "profiles": [
+        "classical",
+        "hybrid-preferred",
+        "policy"
+      ]
+    },
+    {
+      "trial": 7,
+      "profiles": [
+        "hybrid-preferred",
+        "policy",
+        "classical"
+      ]
+    },
+    {
+      "trial": 8,
+      "profiles": [
+        "policy",
+        "hybrid-preferred",
+        "classical"
+      ]
+    },
+    {
+      "trial": 9,
+      "profiles": [
+        "classical",
+        "policy",
+        "hybrid-preferred"
+      ]
+    },
+    {
+      "trial": 10,
+      "profiles": [
+        "policy",
+        "hybrid-preferred",
+        "classical"
+      ]
+    },
+    {
+      "trial": 11,
+      "profiles": [
+        "policy",
+        "hybrid-preferred",
+        "classical"
+      ]
+    },
+    {
+      "trial": 12,
+      "profiles": [
+        "hybrid-preferred",
+        "classical",
+        "policy"
+      ]
+    },
+    {
+      "trial": 13,
+      "profiles": [
+        "policy",
+        "classical",
+        "hybrid-preferred"
+      ]
+    },
+    {
+      "trial": 14,
+      "profiles": [
+        "classical",
+        "hybrid-preferred",
+        "policy"
+      ]
+    },
+    {
+      "trial": 15,
+      "profiles": [
+        "policy",
+        "hybrid-preferred",
+        "classical"
+      ]
+    }
+  ],
+  "complete": true,
+  "runtime": {
+    "python": "3.14.4",
+    "openssl": "OpenSSL 3.6.3 9 Jun 2026",
+    "platform": "macOS-26.6.2-arm64-arm-64bit-Mach-O"
+  },
+  "measurement_source_sha256": {
+    "benchmarks.run.worker": "a923fe9fd6fb5ab7407100c43d21dc6d032e1bdcbdff765fb0fd9c7b7a437a45",
+    "benchmarks.cluster.Cluster": "17401a01c4f501c67956a4c09ffd33bc8647f3691c3177a3b3dbd1a4fa7caee2",
+    "benchmarks.migration.ProcessCluster": "162e35872e66e9de9ac362515ba3f7793636face2cd5e91e859af882ba5c0b87",
+    "benchmarks.migration.Traffic": "4fa5ff33b558a1c0b89bb776a6267783f4e557eba276abdd2bfa58ea7dc94d3f",
+    "benchmarks.migration.recovery": "2b9065cc3c36c3ac4609e9441deae651aabb14b7b2c67df1aa3ab04c9de68f1f",
+    "benchmarks.migration.rollout": "ffbc4a30ce3cf9b7fdd40e37242c9dbbeb17eac60d29bd04a2b57ef6d6a6d623",
+    "benchmarks.migration.peer": "984b90cb67dd30d317ddc4e926a1cb680ec14c5ee61e337256eb854c6366ef25",
+    "benchmarks.migration_node.PeerConnections": "d2e9b020cd8ab6c43d5938d867f7a46a2872285db57680f3e3ca9b88288ce746"
+  }
+}
