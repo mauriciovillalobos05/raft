@@ -1,6 +1,9 @@
 # Preregistered N=5 predictions
 
-Specification date: 2026-11-10. No N=5 trials have been run for this evaluation.
+Original specification: 2026-11-10. Timer protocol revision v2 follows the
+2026-11-19 v1 smoke and pilot. The v1 N=5 arm-C smoke succeeded; neither
+three-node pilot setting qualified. This revision has no live results yet.
+The quorum predictions below are unchanged; the timer methodology is revised.
 This file must be committed before running the N=5 campaign. The runner checks
 that its bytes match HEAD and records the commit identifier in the manifest.
 
@@ -15,10 +18,13 @@ communicating strict-hybrid set; f counts failures **inside M**.
 | D | ABCD hybrid-preferred; E classical | Upgrade E to preferred; restart B,C,D,E,A into strict one at a time; kill the current leader twice sequentially | 3 after second kill | Progress/history checks after every restart and recovery after both kills |
 
 Use ten or more randomized blocks, every arm once per block. Node-specific
-fixed timeout draws are derived from campaign seed and block, shared across
-arms and process restarts. Use the Task 1 pilot-selected setting; if 150–300 ms
-is unstable, retain that pilot and use the explicitly documented conservative
-setting for the primary N=5 evaluation. Observe every kill for at least three
+timeout draws use SHA-256 of `raft-timer-v2:{seed}:{block}:{node}:{term}`,
+where term is the current Raft term. Draws remain fixed within a term and change
+on election retries as terms advance. They are shared across arms/restarts at
+the same term, without dependence on heartbeat reset counts. Different term
+histories need not use the same realized draws. Retain the v1 pilot as prior
+evidence; rerun the full v2 pilot and select only a setting that qualifies.
+If neither qualifies, investigate instead of launching the primary campaign. Observe every kill for at least three
 times the configured maximum timeout. Keep failures and infrastructure errors.
 Never summarize B's observation deadline as a measured gap or recovery mean.
 
