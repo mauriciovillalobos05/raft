@@ -180,10 +180,11 @@ def stable_window(cluster, seconds):
 
 def run_trial(args, directory):
     nodes = 'ABCDE' if args.case == 'n5' else 'ABC'
-    draws = {node: timer_draw(args.seed, args.block, node, args.minimum_ms, args.maximum_ms) for node in nodes}
+    draws = {node: timer_draw(args.seed, args.block, node, args.minimum_ms, args.maximum_ms, term=0) for node in nodes}
     timing = {'draws': draws, 'cadence_ms': args.cadence_ms,
               'minimum_ms': args.minimum_ms, 'maximum_ms': args.maximum_ms,
-              'scheme': 'sha256 seed/block/node; fixed per reset and restart'}
+              'seed': args.seed, 'block': args.block,
+              'scheme': 'sha256 seed/block/node/current-term; v2'}
     profiles = dict.fromkeys(nodes, 'policy')
     if args.case == 'n5':
         if args.arm in ('B', 'C'):
@@ -431,9 +432,9 @@ def main():
         args.window = 6.
         args.stability_seconds = .2
         args.trials = 1
-    if (args.trials < 1 or not 0 < args.minimum_ms <= args.maximum_ms
+    if (args.trials < 1 or not 0 < args.minimum_ms < args.maximum_ms
             or not 0 < args.cadence_ms <= args.minimum_ms / 3 or args.window <= 0 or args.stability_seconds < 0):
-        parser.error('positive settings required; cadence must be <= minimum timeout / 3')
+        parser.error('positive settings and minimum < maximum required; cadence must be <= minimum timeout / 3')
     if args.worker and (not args.fragment or (args.case == 'n5' and not args.arm)):
         parser.error('worker requires fragment and N=5 arm')
     worker(args) if args.worker else coordinator(args)

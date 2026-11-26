@@ -15,8 +15,9 @@ class WinningTerms(dict):
 
 
 class BenchmarkTimer:
-    def __init__(self, node, timeout_ms, directory):
+    def __init__(self, node, timeout_ms, directory, *, draw_for_term=None):
         self.node, self.timeout_ms = node, timeout_ms
+        self.draw_for_term = draw_for_term
         self.events = []
         self.lock = threading.Lock()
         self.path = directory / 'events.jsonl'
@@ -32,7 +33,8 @@ class BenchmarkTimer:
                 self.record('request_vote_finished', started_ns=started,
                             term=node.raft_terms.current_term)
         node.request_vote = measured_vote
-        self.record('timer_configured', timeout_ms=timeout_ms)
+        self.record('timer_configured', timeout_ms=timeout_ms,
+                    scheme='term-v2' if draw_for_term else 'fixed-v1')
 
     def record(self, kind, **fields):
         event = {'kind': kind, 'monotonic_ns': time.monotonic_ns(), **fields}
@@ -48,17 +50,24 @@ class BenchmarkTimer:
     def ticker(self):
         node = self.node
         while not node.killed():
-            node.election_timer_event.clear()
-            node.raft_terms.election_timer = self.timeout_ms / 1000
+            with node.lock:
+                node.election_timer_event.clear()
+                term = node.raft_terms.current_term
+                timeout_ms = self.draw_for_term(term) if self.draw_for_term else self.timeout_ms
+                self.timeout_ms = timeout_ms
+                node.raft_terms.election_timer = timeout_ms / 1000
+            self.record('timer_armed', timeout_ms=timeout_ms, term=term)
             reset_at = time.monotonic_ns()
-            interrupted = node.election_timer_event.wait(self.timeout_ms / 1000)
+            interrupted = node.election_timer_event.wait(timeout_ms / 1000)
             if node.killed():
                 return
             if interrupted:
                 continue
             with node.lock:
-                if node.raft_terms.state.name == 'leader':
+                if (node.raft_terms.state.name == 'leader'
+                        or node.raft_terms.current_term != term
+                        or node.election_timer_event.is_set()):
                     continue
             self.record('failure_detected', timer_started_ns=reset_at,
-                        timeout_ms=self.timeout_ms, term=node.raft_terms.current_term)
+                        timeout_ms=timeout_ms, term=term)
             node.request_vote()

@@ -53,6 +53,7 @@ class LinkProxy:
                 continue
             except OSError:
                 return
+            outgoing = None
             try:
                 outgoing = socket.create_connection(self.target, timeout=5)
                 incoming.setsockopt(socket.IPPROTO_TCP, socket.TCP_NODELAY, 1)
@@ -61,14 +62,18 @@ class LinkProxy:
                 outgoing.settimeout(.1)
                 with self.lock:
                     self.sockets.extend([incoming, outgoing])
+                pair = {'sockets': (incoming, outgoing), 'remaining': 2}
                 for source, destination in ((incoming, outgoing), (outgoing, incoming)):
-                    thread = threading.Thread(target=self.relay, args=(source, destination), daemon=True)
-                    self.threads.append(thread)
+                    thread = threading.Thread(target=self.relay, args=(source, destination, pair), daemon=True)
+                    with self.lock:
+                        self.threads.append(thread)
                     thread.start()
             except OSError:
                 incoming.close()
+                if outgoing is not None:
+                    outgoing.close()
 
-    def relay(self, source, destination):
+    def relay(self, source, destination, pair):
         try:
             while not self.stop.is_set():
                 try:
@@ -92,13 +97,27 @@ class LinkProxy:
             except OSError:
                 pass
 
+            # Preserve TCP half-close semantics: the reverse pump may still
+            # have response bytes to forward. Release ownership after both end.
+            with self.lock:
+                pair['remaining'] -= 1
+                if pair['remaining'] == 0:
+                    for sock in pair['sockets']:
+                        sock.close()
+                        self.sockets.remove(sock)
+                current = threading.current_thread()
+                if current in self.threads:
+                    self.threads.remove(current)
+
     def close(self):
         self.stop.set()
         self.listener.close()
         self.thread.join(2)
-        for sock in self.sockets:
+        with self.lock:
+            sockets, threads = list(self.sockets), list(self.threads)
+        for sock in sockets:
             sock.close()
-        for thread in self.threads:
+        for thread in threads:
             thread.join(2)
 
 

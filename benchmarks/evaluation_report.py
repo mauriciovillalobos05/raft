@@ -149,7 +149,7 @@ def generate(directory):
     if not anomalies:
         lines.append('No anomalies recorded' if trials else 'No trials executed; no empirical conclusion is available.')
     lines += ['', 'Limitations: single host; uncontrolled background load; thermal throttling unmeasured; '
-              'opaque chunk-delay/stall relay, not packet loss; fixed per-node/block timeouts (not redraws per reset); '
+              'opaque chunk-delay/stall relay, not packet loss; deterministic benchmark timers (see each trial timing scheme and timer events); '
               'equal draws do not eliminate differences in last-heartbeat phase or host scheduling; '
               'configured cadence is a wait after each completed replication round, not a guaranteed heartbeat interval; '
               'SIGKILL failures test process loss, not power-loss durability; controller routes using local snapshots; '

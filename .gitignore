@@ -26,3 +26,6 @@ benchmarks/test-results/*.txt
 !benchmarks/scenario-results/*.json
 !benchmarks/revised-results/*.json
 !benchmarks/migration-results/*.json
+
+# Per-node scratch diagnostics; retain trial results and research reports.
+/benchmarks/evaluation-*/*-diagnostics/

@@ -1,0 +1,6 @@
+# Retain structured trial results, manifests, and estimates.
+!/*.json
+# Worker output and per-node diagnostics stay local.
+*.log
+*.jsonl
+*-diagnostics/

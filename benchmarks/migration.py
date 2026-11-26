@@ -72,6 +72,11 @@ class ProcessCluster:
         if self.timing is not None:
             command += ['--timeout-ms', str(self.timing['draws'][node]),
                         '--cadence-ms', str(self.timing['cadence_ms']), '--controlled-start']
+            if 'block' in self.timing:
+                command += ['--timer-seed', str(self.timing['seed']),
+                            '--timer-block', str(self.timing['block']),
+                            '--timer-minimum-ms', str(self.timing['minimum_ms']),
+                            '--timer-maximum-ms', str(self.timing['maximum_ms'])]
         self.processes[node] = subprocess.Popen(command, stdout=log, stderr=log,
                                                 start_new_session=False)
         self.profiles[node] = profile

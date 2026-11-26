@@ -13,16 +13,19 @@ import subprocess
 import sys
 
 
-def timer_draw(seed, block, node, minimum_ms, maximum_ms):
-    """Fixed per-node/block draw, independent of mode, condition and reset count.
+def timer_draw(seed, block, node, minimum_ms, maximum_ms, *, term=None):
+    """Reproducible draw independent of heartbeat/reset counts.
 
-    Node identity breaks ties; sharing one draw across nodes would synchronize
-    candidates. Reuse each node's draw on every reset/restart so differences in
-    heartbeat counts cannot advance independent PRNG streams.
+    Omit term to reproduce legacy v1 results. V2 varies by current Raft term,
+    so failed elections do not indefinitely reuse a nearly tied pair of draws.
     """
     if not 0 < minimum_ms <= maximum_ms or block < 1:
         raise ValueError('positive timeout range and block required')
-    digest = hashlib.sha256(f'raft-timer-v1:{seed}:{block}:{node}'.encode()).digest()
+    if term is not None and (not isinstance(term, int) or term < 0):
+        raise ValueError('nonnegative integer term required')
+    key = (f'raft-timer-v1:{seed}:{block}:{node}' if term is None else
+           f'raft-timer-v2:{seed}:{block}:{node}:{term}')
+    digest = hashlib.sha256(key.encode()).digest()
     fraction = int.from_bytes(digest[:8], 'big') / 2**64
     return minimum_ms + (maximum_ms - minimum_ms) * fraction
 

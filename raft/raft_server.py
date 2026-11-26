@@ -60,6 +60,7 @@ class Raft(IRaftActions):
         # ADDED: For leader log tracking
         self.next_index = {}        # Index of next log entry to send to each peer
         self.match_index = {}       # Index of highest replicated log entry on each peer
+
     
         # Initialize for all peers
         for peer_id in (peers_config if peers_config else {}).keys():

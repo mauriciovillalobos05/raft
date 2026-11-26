@@ -58,17 +58,25 @@ observation; do not claim a quiet host without checking it.
 
 ## Timing design and measurements
 
-SHA-256 of `raft-timer-v1:{seed}:{block}:{node}` determines each node's timeout
-within the configured range. The draw is fixed for every reset and process
-restart in that block, and shared across modes, conditions and N=5 arms. Node
-identity breaks election ties. Unlike a shared global random seed, this scheme
-cannot drift because one condition processes more heartbeat resets. It is an
-experimental fixed-draw timer, not the native per-reset randomized timer.
+Revision v2 uses SHA-256 of `raft-timer-v2:{seed}:{block}:{node}:{term}`.
+The current Raft term selects a deterministic timeout within the configured
+range. Heartbeat resets in the same term reuse that draw; an election advancing
+the term selects a new draw. Restarts with the same persisted term reproduce it.
+Modes, conditions and arms share draws when seed, block, node and term match.
+Different term histories can use different draws; this is not strict equality
+of realized election schedules across treatments. Native production timers are
+unchanged. The legacy v1 helper remains available to reproduce old draws.
 
-Equal timeout values remove draw luck; they **do not** equalize the age of the
-last heartbeat when the leader fails, nor eliminate scheduling or protocol
-interactions. Accordingly, total recovery differences cannot be attributed
-exclusively to TLS setup. Report the separate components and stable-window events.
+The earlier fixed-per-node pilot showed repeated split votes with near-equal
+B/C timeouts. V2 removes permanent reuse of those draws, but cannot guarantee
+recovery or exclude further split votes. Re-run the complete pilot in a new
+output directory; do not pool v1 and v2 results. Neither prior pilot setting
+qualified. Each wait records `timer_armed` with term and timeout; `timing.draws`
+and CSV timeout columns describe term-zero draws, not every retry timeout.
+
+Shared deterministic draws do not equalize last-heartbeat age, scheduling,
+or protocol interactions. Recovery differences cannot be attributed exclusively
+to TLS setup. Report components and stable-window events separately.
 
 Cadence is a wait **after** each completed native replication round. The CLI
 requires cadence <= minimum timeout / 3. Slow rounds may still exceed that
@@ -135,6 +143,6 @@ interventions deliberately use SIGKILL. Production fault semantics are unchanged
 
 CPU/RAM/power probes preserve command output and errors. Unavailable metadata is
 not guessed. Thermal throttling is not measured; power readings can be ambiguous.
-Other limitations include one host, uncontrolled load, fixed block timeouts,
+Other limitations include one host, uncontrolled load, term-keyed deterministic timeouts,
 short stability windows, a chunk-based relay rather than real packet loss,
 controller-side leader discovery, and classical certificate signatures.

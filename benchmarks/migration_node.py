@@ -86,11 +86,21 @@ def main():
     parser.add_argument('--peer-mode', choices=('fresh', 'pooled'), default='fresh')
     parser.add_argument('--seed', type=int, required=True)
     parser.add_argument('--timeout-ms', type=float)
+    parser.add_argument('--timer-seed', type=int)
+    parser.add_argument('--timer-block', type=int)
+    parser.add_argument('--timer-minimum-ms', type=float)
+    parser.add_argument('--timer-maximum-ms', type=float)
     parser.add_argument('--cadence-ms', type=float, default=100.)
     parser.add_argument('--controlled-start', action='store_true')
     args = parser.parse_args()
     if args.cadence_ms <= 0 or (args.timeout_ms is not None and args.timeout_ms <= 0):
         parser.error('timing values must be positive')
+    timer_fields = (args.timer_seed, args.timer_block, args.timer_minimum_ms, args.timer_maximum_ms)
+    if any(value is not None for value in timer_fields):
+        if any(value is None for value in timer_fields) or args.timeout_ms is None:
+            parser.error('term timer requires all timer fields and timeout-ms')
+        if args.timer_block < 1 or not 0 < args.timer_minimum_ms < args.timer_maximum_ms:
+            parser.error('term timer requires positive block and a nonzero timeout range')
     directory = Path(args.directory).resolve()
     cluster = json.loads(Path(args.cluster).read_text())
     routes = json.loads(Path(args.routes).read_text()).get(args.node, {})
@@ -119,7 +129,13 @@ def main():
     timer = None
     if args.timeout_ms is not None:
         from benchmarks.evaluation_timer import BenchmarkTimer
-        timer = BenchmarkTimer(node, args.timeout_ms, directory)
+        draw_for_term = None
+        if args.timer_seed is not None:
+            from benchmarks.evaluation_support import timer_draw
+            def draw_for_term(term):
+                return timer_draw(args.timer_seed, args.timer_block, args.node,
+                                  args.timer_minimum_ms, args.timer_maximum_ms, term=term)
+        timer = BenchmarkTimer(node, args.timeout_ms, directory, draw_for_term=draw_for_term)
     server = create_rpc_server(node, db, **cluster[args.node])
     server_thread = threading.Thread(target=server.start, daemon=True)
     server_thread.start()
@@ -168,7 +184,7 @@ def main():
             status['election_attempt'] = dict(election_attempt)
             if timer is not None:
                 status['benchmark_events'] = timer.snapshot()
-                status['timeout_ms'] = args.timeout_ms
+                status['timeout_ms'] = timer.timeout_ms
                 status['cadence_ms'] = args.cadence_ms
             with EVIDENCE.lock:
                 status['transport_counts'] = [dict(transport_class=c, outcome=o, count=n)

@@ -1,0 +1,79 @@
+[
+  {
+    "n": 0,
+    "mean": null,
+    "t_95": null,
+    "bootstrap_95": null,
+    "minimum_ms": 150.0,
+    "maximum_ms": 300.0,
+    "condition": "baseline",
+    "metric": "failure_to_verified_commit_ms",
+    "censored_pairs": 0
+  },
+  {
+    "n": 0,
+    "mean": null,
+    "t_95": null,
+    "bootstrap_95": null,
+    "minimum_ms": 150.0,
+    "maximum_ms": 300.0,
+    "condition": "baseline",
+    "metric": "failure_to_leader_ms",
+    "censored_pairs": 0
+  },
+  {
+    "n": 0,
+    "mean": null,
+    "t_95": null,
+    "bootstrap_95": null,
+    "minimum_ms": 150.0,
+    "maximum_ms": 300.0,
+    "condition": "baseline",
+    "metric": "detection_ms",
+    "censored_pairs": 0
+  },
+  {
+    "n": 0,
+    "mean": null,
+    "t_95": null,
+    "bootstrap_95": null,
+    "minimum_ms": 150.0,
+    "maximum_ms": 300.0,
+    "condition": "baseline",
+    "metric": "election_ms",
+    "censored_pairs": 0
+  },
+  {
+    "n": 0,
+    "mean": null,
+    "t_95": null,
+    "bootstrap_95": null,
+    "minimum_ms": 150.0,
+    "maximum_ms": 300.0,
+    "condition": "baseline",
+    "metric": "commit_after_election_ms",
+    "censored_pairs": 0
+  },
+  {
+    "n": 0,
+    "mean": null,
+    "t_95": null,
+    "bootstrap_95": null,
+    "minimum_ms": 150.0,
+    "maximum_ms": 300.0,
+    "condition": "baseline",
+    "metric": "election_execution_ms",
+    "censored_pairs": 0
+  },
+  {
+    "n": 0,
+    "mean": null,
+    "t_95": null,
+    "bootstrap_95": null,
+    "minimum_ms": 150.0,
+    "maximum_ms": 300.0,
+    "condition": "baseline",
+    "metric": "commit_gap_ms",
+    "censored_pairs": 0
+  }
+]
