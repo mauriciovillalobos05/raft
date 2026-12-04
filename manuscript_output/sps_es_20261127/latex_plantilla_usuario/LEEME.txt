@@ -1,0 +1,15 @@
+MANUSCRITO EN ESPAÑOL — FUENTE LATEX
+
+main.tex contiene el artículo completo, bibliografía y figura TikZ. No necesita archivos de imagen ni un archivo .bib externo.
+
+Para usarlo: sustituir el contenido del main.tex del proyecto oficial IEEE Signal Processing Society Conference & Workshop Template v1.1 por este archivo. Conservar ieeeconf.cls v1.1 y los demás archivos de soporte de ese proyecto.
+
+Se mantiene documentclass[9pt]{ieeeconf}, como en el ejemplo pegado. Para el tamaño predeterminado de 10pt, retirar [9pt], según las reglas de la conferencia.
+
+Se añadieron definiciones explícitas de Raft y quórum, con q = floor(N/2) + 1. La condición de supervivientes compatibles se presenta en una ecuación separada. Todas las ecuaciones, tablas, figura y secciones citadas usan referencias automáticas.
+
+No se inventó afiliación institucional. Se incluye un comentario junto al autor para añadirla cuando esté confirmada.
+
+Validación: estructura LaTeX, llaves, entornos, etiquetas, referencias y claves bibliográficas revisadas. No se ha validado compilación ni paginación con la clase oficial: el archivo pegado aporta el ejemplo .tex, pero no ieeeconf.cls. No sustituir esa clase por la homónima de otras sociedades IEEE.
+
+Esta es una revisión independiente de la fuente anterior. Los PDF/DOCX de la carpeta superior corresponden a la adaptación visual anterior y no son una compilación de este main.tex.

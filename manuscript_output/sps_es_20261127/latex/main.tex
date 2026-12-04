@@ -1,0 +1,229 @@
+% Requiere la clase oficial IEEE SPS ieeeconf.cls v1.1 (2026/11/02).
+% No sustituir por la clase homónima de otras sociedades IEEE.
+\documentclass{ieeeconf}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-tabla]{babel}
+\usepackage{booktabs,tabularx,graphicx}
+\usepackage{amsmath}
+\title{Transporte Híbrido Poscuántico y Disponibilidad del Quórum en Raft}
+\addauthor{Mauricio Gael Villalobos Aguayo}{}
+\begin{document}
+\maketitle
+\begin{abstract}
+La migración criptográfica puede impedir que una réplica intercambie los votos y las confirmaciones necesarios para mantener un servicio distribuido. Evaluamos transporte TLS híbrido X25519MLKEM768 en un prototipo Raft de almacenamiento clave-valor, con políticas derivadas de identidades autenticadas. En una línea base local de quince ensayos por perfil, la diferencia de rendimiento entre la política híbrida y el transporte clásico, con concurrencia ocho, fue 0,182 operaciones/s, con intervalo de confianza del 95 \% de [-1,326; 1,308]. En tres nodos, actualizar capacidades antes de exigir la política estricta permitió recuperar el servicio en 5/5 ensayos; imponerla prematuramente produjo 0/5 recuperaciones dentro de doce segundos. En cinco nodos, cuatro miembros compatibles toleraron la caída del líder en 10/10 ensayos; tres miembros compatibles no toleraron esa caída en ninguno de diez ensayos. Tras actualizar los cinco, dos caídas sucesivas de líderes permitieron recuperar el servicio en 10/10 secuencias. Los resultados vinculan disponibilidad, compatibilidad y temporización, sin demostrar equivalencia de rendimiento ni fiabilidad de producción. Se plantean como trabajo futuro un supervisor externo, renovación escalonada de conexiones y rutas alternativas verificadas.
+\end{abstract}
+\noindent\textit{Palabras clave: Raft, quórum, criptografía poscuántica, TLS híbrido, actualización gradual, disponibilidad.}
+
+\section{Introducción}
+Un servicio replicado necesita que sus nodos acuerden el orden de las operaciones aun cuando alguno falle. Raft organiza ese acuerdo mediante un líder, un registro replicado y mayorías de la membresía configurada \cite{r1}. Incorporar criptografía poscuántica (PQC) introduce otra condición operativa: los participantes deben negociar conexiones aceptadas por sus políticas. Una réplica encendida puede dejar de aportar votos y confirmaciones si el transporte rechaza a sus pares.
+
+ML-KEM es un mecanismo de encapsulación de claves estandarizado por NIST \cite{r2}. El proyecto utiliza X25519MLKEM768, que combina un componente clásico con ML-KEM-768 dentro del establecimiento de claves TLS. TLS 1.3 separa establecimiento de claves, cifrado de registros y autenticación \cite{r3}; por tanto, observar negociación híbrida no demuestra que todas esas funciones sean poscuánticas. Aquí las firmas de certificados siguen siendo clásicas.
+
+La pregunta central es cómo introducir una política híbrida obligatoria sin perder la mayoría necesaria para progresar. Estudiamos tres aspectos: el costo local de conexión y operación, la disponibilidad durante migraciones y fallos con tres y cinco miembros, y la interacción entre reutilización de conexiones y temporizadores de elección. El objetivo es caracterizar un prototipo y derivar condiciones de despliegue comprobables, no demostrar una nueva variante del consenso.
+
+El trabajo aporta cinco resultados destacados: integración ejecutable de transporte híbrido con Raft; evidencia de negociación verificada por ambos extremos; evaluación del presupuesto de fallos de una mayoría compatible; comparación de órdenes de actualización; y recuperación medida hasta una nueva transacción confirmada. La sección 6 explica su relevancia y alcance. El supervisor externo y los algoritmos de conectividad de la sección 7 son propuestas, no mecanismos implementados ni evaluados.
+
+\section{Fundamentos y trabajos relacionados}
+\subsection{Raft y el significado de quórum}
+Raft replica una máquina de estados: cada servidor aplica, en el mismo orden, las órdenes confirmadas de un registro. Los nodos actúan como seguidores, candidatos o líder. Cuando un seguidor deja de recibir mensajes válidos del líder durante su tiempo de elección, puede iniciar una candidatura en un término nuevo. Los votos consideran el término, el voto previo y la actualidad del registro. El líder envía latidos y entradas a sus seguidores \cite{r1}.
+
+Para N miembros configurados, el tamaño de una mayoría es q = \ensuremath{\lfloor}N/2\ensuremath{\rfloor} + 1. Así, tres miembros requieren dos y cinco requieren tres. Un candidato necesita q votos, incluido el propio. Para avanzar directamente el índice de confirmación, el líder replica una entrada de su término actual en una mayoría; las entradas anteriores quedan confirmadas conforme a las reglas del registro. No basta recibir cualquier conjunto de respuestas.
+
+La mayoría se calcula sobre la membresía completa y no disminuye porque un proceso falle o se vuelva incompatible. Dos mayorías de la misma configuración se intersectan; junto con las reglas de votación y registro, esto sustenta la seguridad de Raft. La disponibilidad exige además oportunidades de comunicación y temporización suficientes. Raft trata fallos por detención y comunicación; no es un protocolo de consenso bizantino.
+
+\subsection{Migración criptográfica y alcance del estudio}
+La literatura sobre intercambio híbrido estudia cómo integrar mecanismos clásicos y poscuánticos en protocolos existentes. MIKA propone una arquitectura orientada a limitar cambios en las máquinas de estados y presenta un caso en IKEv2 \cite{r4}. La transición de infraestructura de clave pública también requiere resolver autenticación y compatibilidad, como analizan Bindel et al. \cite{r5}. Esos problemas son complementarios al intercambio híbrido medido aquí.
+
+Nuestro foco es la consecuencia de una política de transporte sobre las comunicaciones que Raft ya necesita. La política no añade peso a un voto, modifica el umbral ni elige al líder. Tampoco actualiza automáticamente binarios o certificados. Esta delimitación permite investigar disponibilidad durante la transición sin atribuir al prototipo autenticación poscuántica completa, gestión autónoma de infraestructura o una garantía de seguridad formal nueva.
+
+\section{Sistema y condiciones de disponibilidad}
+\subsection{Flujo de una operación y protección}
+El servicio combina Python, RPyC, registros persistentes, una máquina de estados clave-valor y una pasarela FastAPI con visualización del clúster \cite{r6}. Una escritura llega al líder, se añade al registro, se replica y se aplica tras su confirmación. Los seguidores responden NOT\_LEADER a las solicitudes que deben atenderse en el líder; el cliente descubre al líder y reintenta. La base admite marcas temporales y expiración de valores, funcionalidades distintas de la vigencia de conexiones discutida más adelante.
+
+Votos, latidos y replicación comparten la clase de conexión entre nodos. Como esa clase puede transportar órdenes con datos, la política estricta exige negociación híbrida incluso cuando un mensaje concreto sea un latido vacío. También exige protección híbrida en RPC de cliente directo y de pasarela a nodo. La identidad del certificado verificado determina la clase antes de despachar el método; el emisor no puede solicitar una etiqueta más débil para eludirla.
+
+El perfil clásico restringe la negociación a X25519. El perfil preferido ofrece primero el grupo híbrido y permite retroceso clásico registrado. El perfil estricto exige X25519MLKEM768 en las clases protegidas. El proceso verifica el grupo observado en ServerHello y ambos extremos contrastan identidad, clase, versión TLS y negociación antes de entregar la conexión a RPyC. El nombre de la suite de cifrado, por sí solo, no es evidencia de PQC \cite{r6}.
+
+La política se carga localmente y cambia mediante reinicios coordinados. No existen épocas de política confirmadas mediante Raft. La autenticación de certificados, el tramo HTTPS/WSS del navegador y los datos en reposo quedan fuera de la afirmación de establecimiento híbrido. Una ruta del navegador no se considera híbrida de extremo a extremo aunque su segmento interno sí lo sea.
+
+\subsection{Mayoría compatible y causas de indisponibilidad}
+Sea M un conjunto de miembros con políticas compatibles y comunicación mutua utilizable, y f el número de fallos dentro de ese conjunto. Una condición de capacidad para conservar una mayoría es
+
+\begin{equation}
+q=\left\lfloor N/2\right\rfloor+1,\qquad |M|-f\geq q.
+\end{equation}
+La condición (1) presupone conectividad adecuada y no garantiza una elección o latencia específica. Las respuestas deben cumplir las reglas de Raft y llegar antes de que la inestabilidad temporal impida el progreso. En enlaces asimétricos hay que examinar los intercambios reales de candidato a votante y de líder a seguidor; contar nodos con una biblioteca criptográfica instalada resulta insuficiente.
+
+Con tres nodos, dos compatibles permiten operar, pero no soportan la caída de uno de ellos. Con cinco, tres compatibles permiten operar, cuatro permiten reservar una caída dentro del conjunto y cinco permiten reservar dos. Una caída fuera de M no consume ese presupuesto compatible. La figura 1 ilustra la diferencia entre supervivencia física y mayoría utilizable.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{images/quorum_es.pdf}
+\caption{Mayorías compatibles tras la caída de un líder estricto. Los nodos clásicos no aportan votos al conjunto estricto. Los diagramas resumen las configuraciones observadas, no rutas alternativas implementadas.}
+\end{figure}
+El quórum utilizable puede perderse por caídas o reinicios simultáneos, particiones de red, políticas incompatibles, identidad rechazada o evidencia de transporte inconsistente. Puede existir una mayoría potencial y aun así no haber progreso temporal por elecciones divididas, candidaturas sin un registro elegible, demoras, conexiones interrumpidas o sobrecarga. Algunas de estas causas se prueban aquí; particiones geográficas y fallos bizantinos no forman parte de la campaña.
+
+\section{Metodología experimental}
+\subsection{Línea base y recuperación con tres nodos}
+La línea base aleatorizada comprende quince ensayos por perfil y 45 configuraciones en CPython 3.14.4, OpenSSL 3.6.3 y macOS arm64 \cite{r7}. Tres servidores y el generador comparten proceso y máquina, con estados y conexiones separados. Cada configuración mide cien conexiones nuevas y cargas con concurrencia uno y ocho: cinco segundos de calentamiento y treinta de medición. Cada transacción escribe 1 KiB, espera confirmación por mayoría y verifica una lectura del líder; equivale a dos operaciones KV. El controlador espera 10 ms entre rondas de replicación terminadas.
+
+Los intervalos de confianza (IC) puntuales del 95 \% usan 10 000 remuestreos bootstrap de ensayos, con diferencias emparejadas por bloque. Se distingue la media de medianas por ensayo de una mediana de todas las muestras agrupadas. Los bytes medidos son registros TLS en ambos sentidos y excluyen cabeceras TCP/IP y el intercambio posterior de evidencia. La carga de fondo no se controla.
+
+La campaña de migración de tres nodos utiliza procesos separados, cinco bloques y ocho configuraciones por bloque \cite{r8}. Conserva detección aleatoria de 5--10 s y espera 100 ms tras cada ronda de replicación. Compara actualizar C antes de volver estrictos B, C y A, frente a volver estrictos B y A mientras C sigue clásico. Después detiene al líder con SIGTERM. En la segunda estrategia observa doce segundos antes de actualizar C para reparar la compatibilidad.
+
+Otros seis casos por bloque combinan conexiones nuevas o reutilizadas con enlace entre supervivientes sin demora, con demora o con pausas. El relé opaco impone 10 ms por fragmento en cada sentido y, en la última condición, probabilidad del 1 \% de una pausa de 200 ms por fragmento de hasta 1460 bytes. No elimina paquetes IP ni reproduce control de congestión. La reutilización precalentada es un adaptador de evaluación, no el comportamiento predeterminado del servicio.
+
+\subsection{Piloto temporal y campaña con cinco nodos}
+El piloto del 24 de noviembre utiliza tres nodos y 36 casos: dos rangos de elección, dos modos de conexión, tres condiciones de enlace y tres bloques \cite{r9}. Un rango es elegible solo si todos sus casos completan recuperación, ventanas estables, validación histórica y limpieza, sin discrepancias de lectura ni activaciones inesperadas del temporizador durante las ventanas estables. Se retienen los errores y ambos rangos; no se reemplazan ensayos fallidos.
+
+La campaña posterior ejecuta cinco procesos en un Apple M3 con 8 GB de RAM, en una sola máquina y con actividad de fondo no controlada \cite{r10}. Diez bloques aleatorizados contienen los cuatro escenarios A--D, para cuarenta ensayos. La semilla es 20261119. Los temporizadores de 1000--2000 ms son deterministas y dependen de semilla, bloque, nodo y término; reiniciar el temporizador dentro del mismo término reutiliza el valor. Esta política experimental difiere del temporizador nativo por reinicio.
+
+Se espera 100 ms después de cada ronda terminada; no es una garantía de período entre latidos. Cada transacción escribe 1 KiB, espera que tres miembros vivos reporten confirmación y comprueba una lectura del líder. Los fallos usan SIGKILL, con observación de doce segundos por caída. El controlador consulta instantáneas locales para localizar al líder y espera 30 ms entre intentos; los tiempos no incluyen descubrimiento de líder de un cliente de producción.
+
+Las predicciones revisadas de N = 5 se registraron antes de ejecutar la campaña. El manifiesto conserva hashes de las fuentes efectivamente usadas, incluidas correcciones presentes en el árbol de trabajo; el commit por sí solo no identifica todos los bytes ejecutados. Los nodos clásicos utilizan el mismo entorno actualizado con negociación restringida: representan incompatibilidad de transporte, no todas las variantes de software legado.
+
+\subsection{Métricas y observaciones censuradas}
+La recuperación hasta confirmación verificada empieza inmediatamente antes de solicitar la terminación y termina al completar una transacción iniciada después del fallo. Tras matar un líder, debe confirmarse en un término posterior. La ejecución de la elección mide la llamada ganadora y puede incluir su latido inicial; no equivale a detección ni a costo exclusivamente TLS.
+
+Si no se observa recuperación antes de doce segundos, se informa el número de éxitos y la censura, sin convertir el límite en latencia de recuperación exitosa. En N = 5, la brecha de confirmación rodea una intervención específica; en la campaña anterior representa el mayor intervalo de toda la secuencia. No se comparan ambas métricas como si fueran iguales, ni se combinan estadísticamente campañas con temporizadores y fallos diferentes.
+
+\section{Resultados observados}
+\subsection{Costo del transporte híbrido}
+La línea base completó 93 141 transacciones verificadas, equivalentes a 186 282 operaciones KV, sin errores de carga \cite{r7}. La tabla 1 muestra magnitudes seleccionadas. El establecimiento híbrido transfirió 2310 bytes TLS adicionales por conexión, aproximadamente 50,1 \%. Este aumento no se traduce directamente en el mismo aumento del tiempo de aplicación.
+
+\begin{table}[t]
+\caption{Línea base local de tres nodos, quince ensayos por perfil. Los tiempos son medias de medianas por ensayo.}
+\centering
+\begin{tabularx}{\columnwidth}{@{}Xcc@{}}
+\toprule
+\textbf{Métrica} & \textbf{Clásico} & \textbf{Estricto} \\
+\midrule
+Bytes TLS por conexión & 4613 & 6923 \\
+Mediana TLS por ensayo (ms) & 2,332 & 2,558 \\
+Operaciones KV/s, concurrencia 1 & 48,956 & 48,928 \\
+Operaciones KV/s, concurrencia 8 & 89,791 & 89,974 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+Con concurrencia ocho, la diferencia emparejada estricto menos clásico fue 0,182 operaciones/s, IC [-1,326; 1,308]. No se detecta superioridad ni penalización concluyente en esa carga; tampoco se prueba equivalencia. El muestreo, las conexiones reutilizadas y el trabajo de replicación limitan la extrapolación a redes independientes o altas tasas de reconexión.
+
+\subsection{Migración y conexión entre tres miembros}
+Actualizar capacidades antes de exigir la política estricta permitió recuperar el servicio después de detener al líder en 5/5 ensayos. Exigirla mientras C permanecía clásico produjo 0/5 recuperaciones dentro de doce segundos \cite{r8}. La membresía seguía siendo tres, pero solo quedaba un superviviente estricto. Reiniciar después C con capacidad híbrida reparó el servicio en 5/5; la media desde esa intervención hasta confirmación verificada fue 5,770 s, IC [3,745; 7,529], sin incluir la espera previa de doce segundos \cite{r10}.
+
+En el escenario con demora entre supervivientes, reutilizar conexiones redujo la ejecución media de la elección de 510,25 a 186,67 ms. La diferencia emparejada fue -323,58 ms, IC [-330,99; -312,92]. Sin embargo, la diferencia de recuperación total fue +792,70 ms, IC [-706,27; 2317,31]. Por tanto, la reducción de trabajo de elección no establece una recuperación total más rápida: detección, fase del último latido y planificación también intervienen.
+
+La campaña completa de cuarenta configuraciones registró 839 transacciones verificadas, setenta comprobaciones satisfactorias de valores previamente confirmados y ninguna discrepancia de lectura. Estas comprobaciones no constituyen una prueba de equivalencia de todo el estado ni de linealizabilidad. Los intentos fallidos durante reinicios, elecciones y pérdida deliberada de mayoría permanecen en los registros.
+
+\subsection{Calificación de tiempos de elección}
+La tabla 2 resume el piloto reciente \cite{r9}. El rango de 1000--2000 ms superó todos los criterios de elegibilidad y se utilizó en N = 5. El rango de 150--300 ms no los superó. Se informan diez recuperaciones en casos medidos; otros tres casos terminaron con error de validación y se excluyen de ese conteo, aunque sus registros contienen una transacción posterior al fallo. Los errores corresponden a ausencia de líder o historia disponible para validar, no a valores leídos incorrectos.
+
+\begin{table}[t]
+\caption{Piloto de tres nodos con tres bloques y 18 casos por rango. Las activaciones se cuentan en ventanas estables.}
+\centering
+\begin{tabularx}{\columnwidth}{@{}Xccc@{}}
+\toprule
+\textbf{Rango (ms)} & \textbf{Recuperados} & \textbf{Errores} & \textbf{Activaciones} \\
+\midrule
+150--300 & 10/18 & 3 & 54 \\
+1000--2000 & 18/18 & 0 & 0 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+La ausencia de activaciones inesperadas en ventanas cortas no demuestra estabilidad a largo plazo. El resultado indica que un temporizador nominalmente rápido puede perjudicar la disponibilidad cuando el enlace y el procesamiento consumen una fracción importante de ese presupuesto.
+
+\subsection{Mayorías mixtas y fallos con cinco miembros}
+La tabla 3 resume las configuraciones de N = 5 \cite{r10}. Todas lograron confirmación inicial en 10/10 ensayos. En A, cuatro miembros estrictos proporcionaron tres supervivientes compatibles tras perder al líder. En B, los tres estrictos iniciales se redujeron a dos, insuficientes aunque siguieran vivos cuatro procesos. En C, perder al clásico E no redujo la mayoría estricta y no exigió elegir otro líder.
+
+\begin{table}[t]
+\caption{Campaña de cinco nodos. E = estricto; C = clásico. D actualiza primero y activa después la política estricta.}
+\centering
+\begin{tabularx}{\columnwidth}{@{}lXl@{}}
+\toprule
+\textbf{Caso} & \textbf{Configuración e intervención} & \textbf{Resultado} \\
+\midrule
+A & 4 E + 1 C, cae líder E & 10/10 recuperan \\
+B & 3 E + 2 C, cae líder E & 0/10 en 12 s \\
+C & 3 E + 2 C, cae un C & 10/10 continúan \\
+D & 5 E tras migración, caen dos líderes sucesivos & 10/10 completan \\
+\bottomrule
+\end{tabularx}
+\end{table}
+En D se actualizó E a preferido y se reiniciaron B, C, D, E y A, uno por uno, en política estricta. Tras verificar cada transición, se detuvo al líder; solo después de recuperar se detuvo al siguiente. Permanecieron tres miembros compatibles después de la segunda caída. No se probó una doble caída simultánea ni reparación posterior del escenario B.
+
+\begin{table}[t]
+\caption{Tiempo desde el fallo hasta confirmación verificada en N = 5. Media e IC bootstrap del 95 \%, en segundos; n = 10 por fila.}
+\centering
+\begin{tabularx}{\columnwidth}{@{}Xcc@{}}
+\toprule
+\textbf{Intervención} & \textbf{Media} & \textbf{IC del 95 \%} \\
+\midrule
+A, caída del líder & 1,391 & [1,308; 1,478] \\
+C, caída del clásico & 0,303 & [0,231; 0,376] \\
+D, primer líder & 1,598 & [1,375; 1,975] \\
+D, segundo líder & 1,667 & [1,503; 1,887] \\
+\bottomrule
+\end{tabularx}
+\end{table}
+Los tiempos de la tabla 4 incluyen una transacción verificada posterior. El valor de C mide continuidad después de la intervención, no una elección. B no tiene media de recuperación: sus diez observaciones están censuradas. En D, las brechas medias de los reinicios previos distintos de A fueron de 0,234--0,321 s; el reinicio de A tuvo una brecha media de 2,421 s. Conservar mayoría no elimina interrupciones transitorias.
+
+La campaña registró 419 transacciones verificadas y 140 comprobaciones históricas satisfactorias, sin discrepancias de lectura ni errores de ensayo. Se retuvieron 4801 intentos sin líder, 124 conexiones rechazadas, cinco reinicios de conexión, cinco fallos de acuerdo de evidencia de transporte y tres expiraciones de espera de confirmación. No se debe interpretar el éxito de los escenarios recuperables como ausencia de solicitudes fallidas.
+
+\section{Discusión y aportaciones destacadas}
+La evidencia apoya planificar la migración en función de los supervivientes compatibles esperados. Una mayoría mínima puede operar sin reservar tolerancia a otra caída. Las políticas estrictas hacen explícita esa dependencia y evitan que la recuperación ocurra mediante una degradación criptográfica silenciosa. El objetivo operativo es restaurar compatibilidad o recuperar miembros, manteniendo las reglas de membresía y confirmación.
+
+Se destacan cinco aportaciones por su relación entre implementación, observación y utilidad:
+
+1) Integración funcional de Raft y TLS híbrido. Destaca porque evalúa escrituras replicadas y verificadas, además del establecimiento aislado de claves. Permite observar cómo una decisión criptográfica repercute en el servicio.
+
+2) Evidencia de negociación en ambos extremos. Destaca porque comprueba el grupo realmente negociado y la identidad antes del RPC. Separa una configuración deseada de una conexión efectivamente aceptada y hace auditables las afirmaciones de protección.
+
+3) Presupuesto de fallos de la mayoría compatible. Destaca porque los escenarios de tres y cinco nodos muestran por qué contar procesos vivos puede sobreestimar disponibilidad. La condición (1) ofrece una regla de planificación con supuestos explícitos.
+
+4) Orden de migración contrastado. Destaca porque actualizar antes de exigir la política preservó capacidad de recuperación, mientras la activación prematura dejó sin mayoría utilizable a los supervivientes. El resultado produce una orientación operacional concreta.
+
+5) Recuperación medida hasta servicio verificado. Destaca porque distingue elección de líder, ejecución de RPC y confirmación de nuevas operaciones. Las dos caídas sucesivas en N = 5 y el contraste de reutilización muestran por qué una elección rápida no basta para afirmar recuperación rápida.
+
+No se puede concluir que cinco nodos sean intrínsecamente más rápidos que tres: cambiaron temporizadores, señal de terminación y procedimiento. Todos los estudios comparten una máquina; no miden fallos independientes, particiones geográficas ni contención distribuida. Los tamaños de muestra son pequeños y los IC son exploratorios, sin ajuste por comparaciones múltiples. SIGKILL evalúa pérdida de proceso, no durabilidad ante corte eléctrico. El entorno detallado de N = 5 no se atribuye retrospectivamente a campañas anteriores.
+
+\section{Trabajo futuro sobre conectividad y supervisión}
+\subsection{Problema y supervisor externo propuesto}
+La política actual es local y el operador coordina reinicios. Falta un mecanismo que detecte que la siguiente intervención dejaría una mayoría insuficiente o que los datos de compatibilidad han quedado obsoletos. Proponemos investigar un supervisor externo que observe identidad, capacidad negociada, salud, término, progreso de replicación y antigüedad de las mediciones. Su función sería planificar actualizaciones; no votar, modificar el umbral de Raft ni sustituir al líder.
+
+Una primera política candidata seguiría cinco pasos: obtener evidencia autenticada y reciente; calcular los conjuntos compatibles bajo la política objetivo; simular la retirada del próximo nodo y el presupuesto de fallos exigido; actualizar un miembro y verificar su reintegración; y continuar solo tras confirmar progreso y estabilidad. Activar el modo estricto sería una fase posterior a preparar capacidades. Una violación del presupuesto detendría nuevas intervenciones, sin debilitar automáticamente la política.
+
+El supervisor podría modelar conexiones aceptadas mediante un grafo dirigido, con aristas etiquetadas por identidad, política, tiempo de observación y latencia. Para clústeres pequeños puede enumerar candidatos y conjuntos supervivientes, verificando intercambios directos de voto y replicación. La mera existencia de una ruta de varios saltos entre procesos no basta: el servicio actual no retransmite RPC a través de otros miembros. Los algoritmos deberían evaluar las conexiones realmente utilizables por Raft.
+
+Quedan abiertas preguntas sobre la precisión de la detección bajo particiones, la caducidad de las observaciones y la coordinación de supervisores concurrentes. ¿Cómo impedir órdenes incompatibles o actualizaciones duplicadas? ¿Qué permisos mínimos necesita el supervisor y cómo se auditan? ¿Cómo validar la capacidad tras instalar software real y recuperar el registro? ¿Cómo seguir operando si el supervisor falla? Una separación deseable es que su ausencia suspenda cambios, sin detener un plano de datos que conserva quórum. Esa propiedad aún debe diseñarse y probarse.
+
+\subsection{Tiempos de espera y vigencia de conexiones}
+Se deben distinguir tres controles. El tiempo de elección gobierna cuándo sospechar del líder. El límite de espera de un RPC acota cuánto se espera por una operación de red. La vigencia de conexión, denominada aquí TTL de conexión, limitaría cuánto puede reutilizarse una sesión antes de renovarla y verificar su política. Este TTL es una propuesta de ciclo de vida del transporte; no es el TTL de paquetes IP ni la expiración de valores de la base.
+
+Una vigencia breve puede aumentar negociaciones, carga y latencia; una prolongada puede mantener conexiones establecidas con evidencia antigua. También deben distinguirse edad máxima e inactividad máxima. Cambios de política o revocaciones no deberían esperar a un TTL periódico si requieren invalidación inmediata. Renovar claves de tráfico dentro de TLS tampoco equivale por sí solo a repetir un establecimiento híbrido o revalidar la política.
+
+Proponemos evaluar renovación escalonada con variación aleatoria, límites de reconexión concurrente y verificación de una conexión nueva antes de retirar la anterior cuando la política lo permita. El problema es evitar que todos los enlaces necesarios para una mayoría caduquen a la vez. La adaptación de tiempos de espera podría usar observaciones de latencia y carga, pero requeriría límites e histéresis para no oscilar ni ocultar fallos durante períodos excesivos.
+
+Las preguntas experimentales serían: ¿qué vigencia reduce costo sin conservar evidencia obsoleta?, ¿cuántas renovaciones simultáneas admite una mayoría bajo carga?, ¿cómo interactúan los percentiles altos de latencia con la elección?, y ¿qué beneficio persiste al incluir descubrimiento de líder y pérdida de conexiones precalentadas? Los datos de reutilización justifican investigar estas preguntas, pero no establecen todavía un TTL óptimo ni un algoritmo adaptativo validado.
+
+\subsection{Redes alternativas y evaluación posterior}
+Interfaces o rutas de red alternativas podrían mantener conexiones entre los mismos miembros ante la pérdida de un enlace. La selección tendría que conservar identidad, negociación híbrida y controles de evidencia. Una ruta alternativa no corrige un extremo incapaz de negociar la política requerida, no añade votos y puede compartir el mismo punto de fallo físico. Reconectar por otra ruta también puede consumir el presupuesto temporal de elección.
+
+Una evaluación futura compararía rutas preestablecidas y reconexión bajo demanda, con conmutación basada en salud e histéresis, en varias máquinas y dominios de fallo. Mediría recuperación hasta confirmación, falsas sospechas, costo de negociación, antigüedad de evidencia y disponibilidad durante actualizaciones. Debería incluir particiones asimétricas, revocación de credenciales, expiraciones simultáneas y fallos del supervisor. La activación de políticas mediante épocas replicadas sería otra línea de diseño; no se presupone que el supervisor externo la resuelva.
+
+\section{Conclusiones}
+La disponibilidad de Raft durante una migración PQC depende de la mayoría configurada, la compatibilidad criptográfica y la comunicación oportuna. Los ensayos de tres nodos favorecen preparar capacidades antes de exigir la política estricta. En cinco nodos, cuatro compatibles toleraron una caída de líder en 10/10 ensayos, mientras tres no la toleraron dentro de doce segundos; actualizar los cinco permitió recuperar tras dos caídas sucesivas en 10/10 secuencias.
+
+El transporte híbrido incrementó los bytes de establecimiento sin una diferencia concluyente de rendimiento en la línea base local. Reutilizar conexiones redujo trabajo de elección, pero la recuperación total dependió también de detección y temporización. Estas observaciones motivan supervisión de actualizaciones, gestión de vigencia de conexiones y rutas alternativas como trabajo futuro. Su evaluación debe conservar las reglas de Raft y medir continuidad de servicio sin reducir silenciosamente la protección exigida.
+
+\begin{thebibliography}{10}
+\bibitem{r1} D. Ongaro y J. Ousterhout, ``In Search of an Understandable Consensus Algorithm'', Proc. USENIX ATC, pp. 305--319, 2014. Versión extendida: https://raft.github.io/raft.pdf.
+\bibitem{r2} NIST, ``Module-Lattice-Based Key-Encapsulation Mechanism Standard'', FIPS 203, ago. 2024, doi: 10.6028/NIST.FIPS.203.
+\bibitem{r3} E. Rescorla, ``The Transport Layer Security (TLS) Protocol Version 1.3'', RFC 8446, ago. 2018, doi: 10.17487/RFC8446. Referencia del protocolo usado por el prototipo.
+\bibitem{r4} R. K. Zhao, N. H. Sultan, P. Yialeloglou, D. Liu, D. Liebowitz y J. Pieprzyk, ``MIKA: A minimalist approach to hybrid key exchange'', Proc. PST, pp. 1--11, 2024, doi: 10.1109/PST62714.2024.10788054.
+\bibitem{r5} N. Bindel, U. Herath, M. McKague y D. Stebila, ``Transitioning to a quantum-resistant public key infrastructure'', Post-Quantum Cryptography, 2017, doi: 10.1007/978-3-319-59879-6\_22.
+\bibitem{r6} Proyecto Raft, ``PQC implementation and verification'', PQC\_IMPLEMENTATION.md; implementación en security/, raft/ e inmem/, repositorio y materiales del proyecto, 2026.
+\bibitem{r7} Proyecto Raft, ``Randomized baseline confidence intervals'', benchmarks/revised-results/CONFIDENCE\_INTERVALS.md, REPORT.md, manifest.json y muestras CSV, 5 nov. 2026.
+\bibitem{r8} Proyecto Raft, ``Staged PQC migration and peer link recovery'', benchmarks/migration-results/REPORT.md, manifest.json y registros por ensayo, 5 nov. 2026.
+\bibitem{r9} Proyecto Raft, ``Evaluation report: pilot'', benchmarks/evaluation-pilot-v2-20261124/REPORT.md, trials.csv y manifiesto, 24 nov. 2026.
+\bibitem{r10} Proyecto Raft, ``Five-node PQC migration and recovery'', benchmarks/evaluation-n5-v2-20261124/PQC\_RECOVERY\_REPORT.md, trials.csv, traffic.csv y manifest.json, 24 nov. 2026.
+\end{thebibliography}
+\end{document}

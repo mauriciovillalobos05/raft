@@ -1,0 +1,21 @@
+REVISIÓN EN ESPAÑOL — 27 DE NOVIEMBRE DE 2026
+
+PDF y DOCX: adaptación visual de seis páginas para revisión. Proceden del manuscrito IEEE revisado solicitado; no sustituyen una compilación de la clase oficial SPS.
+Contenido: Raft y quórum, condiciones de disponibilidad, resultados de tres y cinco nodos, cinco aportaciones destacadas y trabajo futuro sobre supervisor externo, tiempos de espera, vigencia de conexiones y rutas alternativas.
+
+ESTADO DEL FORMATO
+La plantilla IEEE Signal Processing Society Conference & Workshop v1.1 declara ieeeconf.cls. La fuente de latex/main.tex conserva esa dependencia. El archivo de clase NO está incluido ni ha sido reemplazado por una imitación o una clase homónima de otra sociedad.
+La descarga desde Overleaf fue bloqueada por el control de acceso del navegador. El intento de compilación de la fuente falló por falta de ieeeconf.cls. Por ello, el PDF entregado es una adaptación visual exportada desde DOCX y NO un PDF compilado con la plantilla oficial. La fuente LaTeX requiere incorporar el paquete oficial y volver a compilar y revisar. No se afirma validación IEEE PDF eXpress.
+Plantilla: https://www.overleaf.com/latex/templates/ieee-signal-processing-society-conference-and-workshop-template/xdqvgfmfghwj
+
+ARCHIVOS
+paper.txt: contenido estructurado, compartido por ambas salidas.
+build.py: genera DOCX y fuente TeX; usa el documento base conservado en la carpeta superior, python-docx, ReportLab y Poppler. Las rutas de ejecución del entorno están explícitas.
+latex/main.tex: fuente orientada a la clase oficial, compilación pendiente.
+latex/images/quorum_es.pdf: figura vectorial; PNG para DOCX.
+verification.json: auditoría y hashes de evidencia.
+
+VALIDACIÓN
+Se revisaron visualmente las seis páginas finales. Se comprobaron los cuatro cuadros, la figura, la transferencia de todo el texto y la conservación del original. Las medias de recuperación N=5 se contrastaron con trials.csv. En el piloto corto hay diez recuperaciones con status measured; tres ensayos adicionales con recuperación registrada terminaron en error de validación y se reportan aparte. No se ejecutaron nuevas campañas ni se modificó código del servicio.
+
+Las referencias externas 4 y 5 conservan los datos bibliográficos y el alcance del documento base. Las referencias 6 a 10 remiten a evidencia local del proyecto; no se inventó un repositorio público ni un DOI del conjunto experimental.
