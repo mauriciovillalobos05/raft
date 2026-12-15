@@ -1,0 +1,880 @@
+[
+  {
+    "n": 3,
+    "mean": -927.2743747569621,
+    "t_95": [
+      -4779.158690456052,
+      2924.609940942128
+    ],
+    "bootstrap_95": [
+      -2717.502208193764,
+      -6.683123996481299
+    ],
+    "bootstrap_seed": 20261119,
+    "bootstrap_resamples": 10000,
+    "raw_differences": [
+      -6.683123996481299,
+      -2717.502208193764,
+      -57.63779208064079
+    ],
+    "minimum_ms": 150.0,
+    "maximum_ms": 300.0,
+    "condition": "baseline",
+    "metric": "failure_to_verified_commit_ms",
+    "censored_pairs": 0
+  },
+  {
+    "n": 3,
+    "mean": -162.77897166666665,
+    "t_95": [
+      -708.0856959942462,
+      382.52775266091294
+    ],
+    "bootstrap_95": [
+      -416.05783299999996,
+      -27.513000000000005
+    ],
+    "bootstrap_seed": 20261119,
+    "bootstrap_resamples": 10000,
+    "raw_differences": [
+      -44.766082,
+      -416.05783299999996,
+      -27.513000000000005
+    ],
+    "minimum_ms": 150.0,
+    "maximum_ms": 300.0,
+    "condition": "baseline",
+    "metric": "failure_to_leader_ms",
+    "censored_pairs": 0
+  },
+  {
+    "n": 3,
+    "mean": -7.000249666666666,
+    "t_95": [
+      -90.68740888662948,
+      76.68690955329616
+    ],
+    "bootstrap_95": [
+      -35.103750000000005,
+      30.344583999999998
+    ],
+    "bootstrap_seed": 20261119,
+    "bootstrap_resamples": 10000,
+    "raw_differences": [
+      -35.103750000000005,
+      30.344583999999998,
+      -16.24158299999999
+    ],
+    "minimum_ms": 150.0,
+    "maximum_ms": 300.0,
+    "condition": "baseline",
+    "metric": "detection_ms",
+    "censored_pairs": 0
+  },
+  {
+    "n": 3,
+    "mean": -155.77872200000002,
+    "t_95": [
+      -781.0083336489976,
+      469.45088964899753
+    ],
+    "bootstrap_95": [
+      -446.402417,
+      -9.662332000000001
+    ],
+    "bootstrap_seed": 20261119,
+    "bootstrap_resamples": 10000,
+    "raw_differences": [
+      -9.662332000000001,
+      -446.402417,
+      -11.271417
+    ],
+    "minimum_ms": 150.0,
+    "maximum_ms": 300.0,
+    "condition": "baseline",
+    "metric": "election_ms",
+    "censored_pairs": 0
+  },
+  {
+    "n": 3,
+    "mean": -764.495403,
+    "t_95": [
+      -4072.0594029601784,
+      2543.0685969601786
+    ],
+    "bootstrap_95": [
+      -2301.444375,
+      38.08295799999996
+    ],
+    "bootstrap_seed": 20261119,
+    "bootstrap_resamples": 10000,
+    "raw_differences": [
+      38.08295799999996,
+      -2301.444375,
+      -30.12479200000007
+    ],
+    "minimum_ms": 150.0,
+    "maximum_ms": 300.0,
+    "condition": "baseline",
+    "metric": "commit_after_election_ms",
+    "censored_pairs": 0
+  },
+  {
+    "n": 3,
+    "mean": -13.070444666666665,
+    "t_95": [
+      -20.80559515059202,
+      -5.335294182741311
+    ],
+    "bootstrap_95": [
+      -15.902624999999999,
+      -9.736041999999998
+    ],
+    "bootstrap_seed": 20261119,
+    "bootstrap_resamples": 10000,
+    "raw_differences": [
+      -13.572667000000001,
+      -9.736041999999998,
+      -15.902624999999999
+    ],
+    "minimum_ms": 150.0,
+    "maximum_ms": 300.0,
+    "condition": "baseline",
+    "metric": "election_execution_ms",
+    "censored_pairs": 0
+  },
+  {
+    "n": 3,
+    "mean": -912.4466942933699,
+    "t_95": [
+      -4764.481521278602,
+      2939.5881326918616
+    ],
+    "bootstrap_95": [
+      -2702.8476670384407,
+      2.042001113295555
+    ],
+    "bootstrap_seed": 20261119,
+    "bootstrap_resamples": 10000,
+    "raw_differences": [
+      2.042001113295555,
+      -2702.8476670384407,
+      -36.5344169549644
+    ],
+    "minimum_ms": 150.0,
+    "maximum_ms": 300.0,
+    "condition": "baseline",
+    "metric": "commit_gap_ms",
+    "censored_pairs": 0
+  },
+  {
+    "n": 3,
+    "mean": -9468.72005565092,
+    "t_95": [
+      -12369.679985917537,
+      -6567.760125384302
+    ],
+    "bootstrap_95": [
+      -10816.779499873519,
+      -8766.52095792815
+    ],
+    "bootstrap_seed": 20261119,
+    "bootstrap_resamples": 10000,
+    "raw_differences": [
+      -8822.85970915109,
+      -10816.779499873519,
+      -8766.52095792815
+    ],
+    "minimum_ms": 150.0,
+    "maximum_ms": 300.0,
+    "condition": "delay",
+    "metric": "failure_to_verified_commit_ms",
+    "censored_pairs": 3
+  },
+  {
+    "n": 3,
+    "mean": -7673.989139,
+    "t_95": [
+      -17770.63517477039,
+      2422.656896770387
+    ],
+    "bootstrap_95": [
+      -10749.336041,
+      -3066.069708
+    ],
+    "bootstrap_seed": 20261119,
+    "bootstrap_resamples": 10000,
+    "raw_differences": [
+      -9206.561668,
+      -10749.336041,
+      -3066.069708
+    ],
+    "minimum_ms": 150.0,
+    "maximum_ms": 300.0,
+    "condition": "delay",
+    "metric": "failure_to_leader_ms",
+    "censored_pairs": 3
+  },
+  {
+    "n": 3,
+    "mean": -26.830042000000002,
+    "t_95": [
+      -83.55431668761932,
+      29.89423268761932
+    ],
+    "bootstrap_95": [
+      -42.23362499999999,
+      -0.5954179999999951
+    ],
+    "bootstrap_seed": 20261119,
+    "bootstrap_resamples": 10000,
+    "raw_differences": [
+      -0.5954179999999951,
+      -37.66108300000002,
+      -42.23362499999999
+    ],
+    "minimum_ms": 150.0,
+    "maximum_ms": 300.0,
+    "condition": "delay",
+    "metric": "detection_ms",
+    "censored_pairs": 3
+  },
+  {
+    "n": 3,
+    "mean": -7647.159097,
+    "t_95": [
+      -17767.734439104206,
+      2473.4162451042084
+    ],
+    "bootstrap_95": [
+      -10711.674958,
+      -3023.8360829999997
+    ],
+    "bootstrap_seed": 20261119,
+    "bootstrap_resamples": 10000,
+    "raw_differences": [
+      -9205.96625,
+      -10711.674958,
+      -3023.8360829999997
+    ],
+    "minimum_ms": 150.0,
+    "maximum_ms": 300.0,
+    "condition": "delay",
+    "metric": "election_ms",
+    "censored_pairs": 3
+  },
+  {
+    "n": 0,
+    "mean": null,
+    "t_95": null,
+    "bootstrap_95": null,
+    "minimum_ms": 150.0,
+    "maximum_ms": 300.0,
+    "condition": "delay",
+    "metric": "commit_after_election_ms",
+    "censored_pairs": 0
+  },
+  {
+    "n": 0,
+    "mean": null,
+    "t_95": null,
+    "bootstrap_95": null,
+    "minimum_ms": 150.0,
+    "maximum_ms": 300.0,
+    "condition": "delay",
+    "metric": "election_execution_ms",
+    "censored_pairs": 0
+  },
+  {
+    "n": 0,
+    "mean": null,
+    "t_95": null,
+    "bootstrap_95": null,
+    "minimum_ms": 150.0,
+    "maximum_ms": 300.0,
+    "condition": "delay",
+    "metric": "commit_gap_ms",
+    "censored_pairs": 0
+  },
+  {
+    "n": 1,
+    "mean": -8720.296832965687,
+    "t_95": null,
+    "bootstrap_95": null,
+    "minimum_ms": 150.0,
+    "maximum_ms": 300.0,
+    "condition": "stalls",
+    "metric": "failure_to_verified_commit_ms",
+    "censored_pairs": 1
+  },
+  {
+    "n": 1,
+    "mean": -941.3121659999999,
+    "t_95": null,
+    "bootstrap_95": null,
+    "minimum_ms": 150.0,
+    "maximum_ms": 300.0,
+    "condition": "stalls",
+    "metric": "failure_to_leader_ms",
+    "censored_pairs": 1
+  },
+  {
+    "n": 1,
+    "mean": -23.198999999999984,
+    "t_95": null,
+    "bootstrap_95": null,
+    "minimum_ms": 150.0,
+    "maximum_ms": 300.0,
+    "condition": "stalls",
+    "metric": "detection_ms",
+    "censored_pairs": 1
+  },
+  {
+    "n": 1,
+    "mean": -918.113166,
+    "t_95": null,
+    "bootstrap_95": null,
+    "minimum_ms": 150.0,
+    "maximum_ms": 300.0,
+    "condition": "stalls",
+    "metric": "election_ms",
+    "censored_pairs": 1
+  },
+  {
+    "n": 0,
+    "mean": null,
+    "t_95": null,
+    "bootstrap_95": null,
+    "minimum_ms": 150.0,
+    "maximum_ms": 300.0,
+    "condition": "stalls",
+    "metric": "commit_after_election_ms",
+    "censored_pairs": 0
+  },
+  {
+    "n": 0,
+    "mean": null,
+    "t_95": null,
+    "bootstrap_95": null,
+    "minimum_ms": 150.0,
+    "maximum_ms": 300.0,
+    "condition": "stalls",
+    "metric": "election_execution_ms",
+    "censored_pairs": 0
+  },
+  {
+    "n": 0,
+    "mean": null,
+    "t_95": null,
+    "bootstrap_95": null,
+    "minimum_ms": 150.0,
+    "maximum_ms": 300.0,
+    "condition": "stalls",
+    "metric": "commit_gap_ms",
+    "censored_pairs": 0
+  },
+  {
+    "n": 3,
+    "mean": 45.729138888418674,
+    "t_95": [
+      -86.30699289122691,
+      177.76527066806426
+    ],
+    "bootstrap_95": [
+      8.91550094820559,
+      106.66441661305726
+    ],
+    "bootstrap_seed": 20261119,
+    "bootstrap_resamples": 10000,
+    "raw_differences": [
+      8.91550094820559,
+      106.66441661305726,
+      21.607499103993177
+    ],
+    "minimum_ms": 1000.0,
+    "maximum_ms": 2000.0,
+    "condition": "baseline",
+    "metric": "failure_to_verified_commit_ms",
+    "censored_pairs": 0
+  },
+  {
+    "n": 3,
+    "mean": 26.233346999999867,
+    "t_95": [
+      -148.07021296776142,
+      200.53690696776115
+    ],
+    "bootstrap_95": [
+      -54.34620800000016,
+      73.84137499999997
+    ],
+    "bootstrap_seed": 20261119,
+    "bootstrap_resamples": 10000,
+    "raw_differences": [
+      73.84137499999997,
+      -54.34620800000016,
+      59.20487399999979
+    ],
+    "minimum_ms": 1000.0,
+    "maximum_ms": 2000.0,
+    "condition": "baseline",
+    "metric": "failure_to_leader_ms",
+    "censored_pairs": 0
+  },
+  {
+    "n": 3,
+    "mean": 35.155971999999984,
+    "t_95": [
+      -142.45913753465578,
+      212.77108153465576
+    ],
+    "bootstrap_95": [
+      -47.06979200000001,
+      82.70316700000001
+    ],
+    "bootstrap_seed": 20261119,
+    "bootstrap_resamples": 10000,
+    "raw_differences": [
+      82.70316700000001,
+      -47.06979200000001,
+      69.83454099999994
+    ],
+    "minimum_ms": 1000.0,
+    "maximum_ms": 2000.0,
+    "condition": "baseline",
+    "metric": "detection_ms",
+    "censored_pairs": 0
+  },
+  {
+    "n": 3,
+    "mean": -8.922625,
+    "t_95": [
+      -13.089649249923397,
+      -4.755600750076602
+    ],
+    "bootstrap_95": [
+      -10.629667000000001,
+      -7.2764159999999976
+    ],
+    "bootstrap_seed": 20261119,
+    "bootstrap_resamples": 10000,
+    "raw_differences": [
+      -8.861792000000001,
+      -7.2764159999999976,
+      -10.629667000000001
+    ],
+    "minimum_ms": 1000.0,
+    "maximum_ms": 2000.0,
+    "condition": "baseline",
+    "metric": "election_ms",
+    "censored_pairs": 0
+  },
+  {
+    "n": 3,
+    "mean": 19.495792000000034,
+    "t_95": [
+      -286.835231506315,
+      325.8268155063151
+    ],
+    "bootstrap_95": [
+      -64.92587400000002,
+      161.01062500000012
+    ],
+    "bootstrap_seed": 20261119,
+    "bootstrap_resamples": 10000,
+    "raw_differences": [
+      -64.92587400000002,
+      161.01062500000012,
+      -37.597375
+    ],
+    "minimum_ms": 1000.0,
+    "maximum_ms": 2000.0,
+    "condition": "baseline",
+    "metric": "commit_after_election_ms",
+    "censored_pairs": 0
+  },
+  {
+    "n": 3,
+    "mean": -12.096361333333334,
+    "t_95": [
+      -19.348191372142388,
+      -4.844531294524279
+    ],
+    "bootstrap_95": [
+      -14.361958000000001,
+      -8.802001
+    ],
+    "bootstrap_seed": 20261119,
+    "bootstrap_resamples": 10000,
+    "raw_differences": [
+      -8.802001,
+      -13.125125,
+      -14.361958000000001
+    ],
+    "minimum_ms": 1000.0,
+    "maximum_ms": 2000.0,
+    "condition": "baseline",
+    "metric": "election_execution_ms",
+    "censored_pairs": 0
+  },
+  {
+    "n": 3,
+    "mean": 95.89384729042649,
+    "t_95": [
+      -99.943852427238,
+      291.73154700809096
+    ],
+    "bootstrap_95": [
+      47.22774960100651,
+      186.85054103843868
+    ],
+    "bootstrap_seed": 20261119,
+    "bootstrap_resamples": 10000,
+    "raw_differences": [
+      53.60325123183429,
+      47.22774960100651,
+      186.85054103843868
+    ],
+    "minimum_ms": 1000.0,
+    "maximum_ms": 2000.0,
+    "condition": "baseline",
+    "metric": "commit_gap_ms",
+    "censored_pairs": 0
+  },
+  {
+    "n": 3,
+    "mean": -644.2803329943368,
+    "t_95": [
+      -5706.636437199465,
+      4418.075771210791
+    ],
+    "bootstrap_95": [
+      -2721.2058750446886,
+      1352.1541669033468
+    ],
+    "bootstrap_seed": 20261119,
+    "bootstrap_resamples": 10000,
+    "raw_differences": [
+      1352.1541669033468,
+      -2721.2058750446886,
+      -563.7892908416688
+    ],
+    "minimum_ms": 1000.0,
+    "maximum_ms": 2000.0,
+    "condition": "delay",
+    "metric": "failure_to_verified_commit_ms",
+    "censored_pairs": 0
+  },
+  {
+    "n": 3,
+    "mean": -1244.360472,
+    "t_95": [
+      -6003.718315982433,
+      3514.997371982432
+    ],
+    "bootstrap_95": [
+      -3456.316417,
+      -105.08808299999987
+    ],
+    "bootstrap_seed": 20261119,
+    "bootstrap_resamples": 10000,
+    "raw_differences": [
+      -171.67691600000012,
+      -3456.316417,
+      -105.08808299999987
+    ],
+    "minimum_ms": 1000.0,
+    "maximum_ms": 2000.0,
+    "condition": "delay",
+    "metric": "failure_to_leader_ms",
+    "censored_pairs": 0
+  },
+  {
+    "n": 3,
+    "mean": -31.159958000000035,
+    "t_95": [
+      -208.02274118280513,
+      145.70282518280504
+    ],
+    "bootstrap_95": [
+      -102.72445800000014,
+      39.6634590000001
+    ],
+    "bootstrap_seed": 20261119,
+    "bootstrap_resamples": 10000,
+    "raw_differences": [
+      -30.41887500000007,
+      -102.72445800000014,
+      39.6634590000001
+    ],
+    "minimum_ms": 1000.0,
+    "maximum_ms": 2000.0,
+    "condition": "delay",
+    "metric": "detection_ms",
+    "censored_pairs": 0
+  },
+  {
+    "n": 3,
+    "mean": -1213.2005139999999,
+    "t_95": [
+      -5817.883105263796,
+      3391.482077263796
+    ],
+    "bootstrap_95": [
+      -3353.591959,
+      -141.258041
+    ],
+    "bootstrap_seed": 20261119,
+    "bootstrap_resamples": 10000,
+    "raw_differences": [
+      -141.258041,
+      -3353.591959,
+      -144.75154200000003
+    ],
+    "minimum_ms": 1000.0,
+    "maximum_ms": 2000.0,
+    "condition": "delay",
+    "metric": "election_ms",
+    "censored_pairs": 0
+  },
+  {
+    "n": 3,
+    "mean": 600.080139,
+    "t_95": [
+      -1879.4371001442355,
+      3079.597378144236
+    ],
+    "bootstrap_95": [
+      -458.70120799999995,
+      1523.831083
+    ],
+    "bootstrap_seed": 20261119,
+    "bootstrap_resamples": 10000,
+    "raw_differences": [
+      1523.831083,
+      735.110542,
+      -458.70120799999995
+    ],
+    "minimum_ms": 1000.0,
+    "maximum_ms": 2000.0,
+    "condition": "delay",
+    "metric": "commit_after_election_ms",
+    "censored_pairs": 0
+  },
+  {
+    "n": 3,
+    "mean": -362.900889,
+    "t_95": [
+      -514.8109872357613,
+      -210.99079076423862
+    ],
+    "bootstrap_95": [
+      -433.2224580000001,
+      -322.196625
+    ],
+    "bootstrap_seed": 20261119,
+    "bootstrap_resamples": 10000,
+    "raw_differences": [
+      -333.283584,
+      -322.196625,
+      -433.2224580000001
+    ],
+    "minimum_ms": 1000.0,
+    "maximum_ms": 2000.0,
+    "condition": "delay",
+    "metric": "election_execution_ms",
+    "censored_pairs": 0
+  },
+  {
+    "n": 3,
+    "mean": -629.7802640280375,
+    "t_95": [
+      -5785.311555903839,
+      4525.751027847763
+    ],
+    "bootstrap_95": [
+      -2758.4013340529054,
+      1387.9105828236789
+    ],
+    "bootstrap_seed": 20261119,
+    "bootstrap_resamples": 10000,
+    "raw_differences": [
+      1387.9105828236789,
+      -2758.4013340529054,
+      -518.8500408548862
+    ],
+    "minimum_ms": 1000.0,
+    "maximum_ms": 2000.0,
+    "condition": "delay",
+    "metric": "commit_gap_ms",
+    "censored_pairs": 0
+  },
+  {
+    "n": 3,
+    "mean": -3372.5564863998443,
+    "t_95": [
+      -8784.194679986536,
+      2039.0817071868469
+    ],
+    "bootstrap_95": [
+      -5884.055167203769,
+      -1994.1485000308603
+    ],
+    "bootstrap_seed": 20261119,
+    "bootstrap_resamples": 10000,
+    "raw_differences": [
+      -2239.4657919649035,
+      -5884.055167203769,
+      -1994.1485000308603
+    ],
+    "minimum_ms": 1000.0,
+    "maximum_ms": 2000.0,
+    "condition": "stalls",
+    "metric": "failure_to_verified_commit_ms",
+    "censored_pairs": 0
+  },
+  {
+    "n": 3,
+    "mean": -1748.831417,
+    "t_95": [
+      -8787.553209707745,
+      5289.890375707745
+    ],
+    "bootstrap_95": [
+      -5020.585417,
+      -97.030667
+    ],
+    "bootstrap_seed": 20261119,
+    "bootstrap_resamples": 10000,
+    "raw_differences": [
+      -97.030667,
+      -5020.585417,
+      -128.87816700000008
+    ],
+    "minimum_ms": 1000.0,
+    "maximum_ms": 2000.0,
+    "condition": "stalls",
+    "metric": "failure_to_leader_ms",
+    "censored_pairs": 0
+  },
+  {
+    "n": 3,
+    "mean": 60.98963900000001,
+    "t_95": [
+      -47.74301536436309,
+      169.7222933643631
+    ],
+    "bootstrap_95": [
+      29.506375000000048,
+      110.97283300000004
+    ],
+    "bootstrap_seed": 20261119,
+    "bootstrap_resamples": 10000,
+    "raw_differences": [
+      29.506375000000048,
+      110.97283300000004,
+      42.48970899999995
+    ],
+    "minimum_ms": 1000.0,
+    "maximum_ms": 2000.0,
+    "condition": "stalls",
+    "metric": "detection_ms",
+    "censored_pairs": 0
+  },
+  {
+    "n": 3,
+    "mean": -1809.821056,
+    "t_95": [
+      -8956.17879723287,
+      5336.536685232869
+    ],
+    "bootstrap_95": [
+      -5131.55825,
+      -126.53704199999999
+    ],
+    "bootstrap_seed": 20261119,
+    "bootstrap_resamples": 10000,
+    "raw_differences": [
+      -126.53704199999999,
+      -5131.55825,
+      -171.367876
+    ],
+    "minimum_ms": 1000.0,
+    "maximum_ms": 2000.0,
+    "condition": "stalls",
+    "metric": "election_ms",
+    "censored_pairs": 0
+  },
+  {
+    "n": 3,
+    "mean": -1623.7250693333333,
+    "t_95": [
+      -3295.120033175902,
+      47.669894509235064
+    ],
+    "bootstrap_95": [
+      -2142.435125,
+      -863.46975
+    ],
+    "bootstrap_seed": 20261119,
+    "bootstrap_resamples": 10000,
+    "raw_differences": [
+      -2142.435125,
+      -863.46975,
+      -1865.270333
+    ],
+    "minimum_ms": 1000.0,
+    "maximum_ms": 2000.0,
+    "condition": "stalls",
+    "metric": "commit_after_election_ms",
+    "censored_pairs": 0
+  },
+  {
+    "n": 3,
+    "mean": -345.742875,
+    "t_95": [
+      -454.25016978469955,
+      -237.23558021530053
+    ],
+    "bootstrap_95": [
+      -394.74158400000005,
+      -310.885292
+    ],
+    "bootstrap_seed": 20261119,
+    "bootstrap_resamples": 10000,
+    "raw_differences": [
+      -310.885292,
+      -331.601749,
+      -394.74158400000005
+    ],
+    "minimum_ms": 1000.0,
+    "maximum_ms": 2000.0,
+    "condition": "stalls",
+    "metric": "election_execution_ms",
+    "censored_pairs": 0
+  },
+  {
+    "n": 3,
+    "mean": -3414.9674444148936,
+    "t_95": [
+      -8606.393311813661,
+      1776.4584229838742
+    ],
+    "bootstrap_95": [
+      -5820.795375155285,
+      -2049.6219580527395
+    ],
+    "bootstrap_seed": 20261119,
+    "bootstrap_resamples": 10000,
+    "raw_differences": [
+      -2374.485000036657,
+      -5820.795375155285,
+      -2049.6219580527395
+    ],
+    "minimum_ms": 1000.0,
+    "maximum_ms": 2000.0,
+    "condition": "stalls",
+    "metric": "commit_gap_ms",
+    "censored_pairs": 0
+  }
+]

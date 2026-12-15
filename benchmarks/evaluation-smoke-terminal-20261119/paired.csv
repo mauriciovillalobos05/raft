@@ -1,0 +1,8 @@
+minimum_ms,maximum_ms,condition,block,metric,fresh,pooled,pooled_minus_fresh,censored,usable_pair
+150.0,300.0,baseline,1,failure_to_verified_commit_ms,,1416.2042499519885,,False,False
+150.0,300.0,baseline,1,failure_to_leader_ms,,1282.744583,,False,False
+150.0,300.0,baseline,1,detection_ms,,201.955875,,False,False
+150.0,300.0,baseline,1,election_ms,,1080.788708,,False,False
+150.0,300.0,baseline,1,commit_after_election_ms,,133.459667,,False,False
+150.0,300.0,baseline,1,election_execution_ms,,4.176333,,False,False
+150.0,300.0,baseline,1,commit_gap_ms,,1591.6419168934226,,False,False

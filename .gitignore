@@ -5,3 +5,27 @@ raft-venv
 *.json
 *.jsonl
 test_load
+# Local credentials and build output
+*.key
+*.crt
+*.csr
+*.srl
+.auth/
+client/raft-visualization/dist/
+passwords.json
+auth.json
+ca.cnf
+extensions.cnf
+# Reproducible PQC results; credentials and transient smoke logs remain excluded.
+benchmarks/smoke/
+benchmarks/test-results/*.txt
+!benchmarks/test-results/results.json
+!benchmarks/results/classical-*.json
+!benchmarks/results/hybrid-preferred-*.json
+!benchmarks/results/policy-*.json
+!benchmarks/scenario-results/*.json
+!benchmarks/revised-results/*.json
+!benchmarks/migration-results/*.json
+
+# Per-node scratch diagnostics; retain trial results and research reports.
+/benchmarks/evaluation-*/*-diagnostics/
